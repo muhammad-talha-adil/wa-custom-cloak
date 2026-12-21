@@ -893,10 +893,11 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
       if (dirty) { applyAll(); render(); }
     });
     chrome.runtime.onMessage.addListener((m, _s, reply) => {
-      if (m && m.type === 'openPanel') { if (S.enabled) openPanel(true); }
-      else if (m && m.type === 'panic') { if (S.enabled) togglePanic(); }
-      else if (m && m.type === 'lock') { if (S.enabled) { if (!S.lock.hash) openPanel(true); lockNow(); } }
-      else if (m && m.type === 'state') reply({ enabled: S.enabled, panic });
+      if (!m) return;
+      if (m.type === 'openPanel') { if (S.enabled) openPanel(true); reply({ ok: true }); }
+      else if (m.type === 'panic') { if (S.enabled) togglePanic(); reply({ ok: true, panic }); }
+      else if (m.type === 'lock') { if (S.enabled) { if (!S.lock.hash) openPanel(true); lockNow(); } reply({ ok: true }); }
+      else if (m.type === 'state') reply({ enabled: S.enabled, panic });
     });
   }
 

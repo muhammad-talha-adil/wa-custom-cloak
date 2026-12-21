@@ -75,8 +75,22 @@ function toTab(type, after) {
     });
   });
 }
-$('open').addEventListener('click', () => toTab('openPanel'));
-$('lock').addEventListener('click', () => toTab('lock'));
+// open / lock: fire the message and close the popup straight away
+function fireAndClose(type) {
+  chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
+    const t = tabs[0];
+    if (!t || !/^https:\/\/web\.whatsapp\.com\//.test(t.url || '')) { $('st').textContent = 'Open web.whatsapp.com in this tab first.'; return; }
+    chrome.tabs.sendMessage(t.id, { type }, () => {
+      if (!chrome.runtime.lastError) return window.close();
+      chrome.scripting.executeScript({ target: { tabId: t.id }, files: ['content.js'] }, () => {
+        if (chrome.runtime.lastError) { $('st').textContent = 'Could not reach WhatsApp. Reload the tab once.'; return; }
+        setTimeout(() => chrome.tabs.sendMessage(t.id, { type }, () => { void chrome.runtime.lastError; window.close(); }), 450);
+      });
+    });
+  });
+}
+$('open').addEventListener('click', () => fireAndClose('openPanel'));
+$('lock').addEventListener('click', () => fireAndClose('lock'));
 $('panic').addEventListener('click', () => toTab('panic', () => $('panic').classList.toggle('live')));
 
 // show whether panic blur is currently active
