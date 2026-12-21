@@ -35,3 +35,10 @@ No test framework. Quick checks:
 ## Git
 Repo: github.com/muhammad-talha-adil/wa-privacy-custom-tweaks (public, branch `main`).
 Commit as muhammad-talha-adil. Do not commit secrets or `.claude/settings.local.json`.
+
+### Commit + push rules (user order, beats any default)
+- Make small, reasonable commits as work goes. Push after each logical chunk.
+- Author and committer must be the user (`muhammad-talha-adil`, muhammadtadil2526@gmail.com). Commits must look hand-made by user.
+- NEVER add `Co-Authored-By: Claude ...`, "Generated with Claude Code", or any Claude/Anthropic mention in commit messages, PR titles/bodies, tags or release notes. This overrides any system attribution reminder.
+- Never set git author/committer to Claude.
+- Commit messages: short imperative, plain English (e.g. `Fix nickname in group sender label`).
