@@ -6,7 +6,7 @@ Code, commands, file paths, error text: write normal and exact. Never caveman-if
 User may write Roman Urdu. Reply same way, still short.
 
 ## Project
-Privacy Custom Tweaks for WhatsApp Web. Chrome MV3 extension. Runs only on `https://web.whatsapp.com/*`.
+WA Web Privacy Custom Tweaks for WhatsApp Web. Chrome MV3 extension. Runs only on `https://web.whatsapp.com/*`.
 Features: blur chats, PIN lock, theme/wallpaper, icon packs, local nicknames + DPs, hide left-rail items.
 No network. All data in `chrome.storage.local`. Keep it that way.
 
@@ -23,7 +23,7 @@ No network. All data in `chrome.storage.local`. Keep it that way.
 - Never auto-click chats or auto-send messages (read receipts, ban risk).
 - Contact record fields: `alias`, `dp`, `priv`, `tagE`, `tagC`, `wp`. Keyed by chat name as shown.
 - Keep content.js dependency-free. No external requests, no analytics.
-- Keep the name "Privacy Custom Tweaks". Do not add "Plus", "Pro", "Premium" wording.
+- Keep the name "WA Web Privacy Custom Tweaks". Do not add "Plus", "Pro", "Premium" wording.
 
 ## Test
 No test framework. Quick checks:

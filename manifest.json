@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Privacy Custom Tweaks",
+  "name": "WA Web Privacy Custom Tweaks",
   "version": "1.1.0",
   "description": "Unofficial tool: blur chats, add themes, wallpapers and private nicknames on WhatsApp Web. Local only, no tracking.",
   "permissions": [
@@ -8,7 +8,7 @@
     "scripting"
   ],
   "action": {
-    "default_title": "Privacy Custom Tweaks",
+    "default_title": "WA Web Privacy Custom Tweaks",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

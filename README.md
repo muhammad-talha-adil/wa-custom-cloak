@@ -1,4 +1,4 @@
-# Privacy Custom Tweaks
+# WA Web Privacy Custom Tweaks
 
 > Unofficial add-on for WhatsApp Web. Not affiliated with, endorsed by or sponsored by WhatsApp or Meta. "WhatsApp" is a trademark of its owner.
 
