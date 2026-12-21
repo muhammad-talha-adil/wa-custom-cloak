@@ -1,0 +1,37 @@
+# CLAUDE.md
+
+## Style: caveman mode
+Talk caveman. Short. Blunt. Small words. No fluff, no long intro, no recap.
+Code, commands, file paths, error text: write normal and exact. Never caveman-ify code or commit messages.
+User may write Roman Urdu. Reply same way, still short.
+
+## Project
+Privacy Custom Tweaks for WhatsApp Web. Chrome MV3 extension. Runs only on `https://web.whatsapp.com/*`.
+Features: blur chats, PIN lock, theme/wallpaper, icon packs, local nicknames + DPs, hide left-rail items.
+No network. All data in `chrome.storage.local`. Keep it that way.
+
+## Files
+- `manifest.json` - MV3 manifest, perms: storage, unlimitedStorage, activeTab
+- `content.js` - all logic (blur, theme, icons, contacts, panel, lock). Single IIFE, no build step
+- `popup/` - toolbar popup (on/off, open panel, panic blur). Talks to content.js via `chrome.tabs.sendMessage`
+- `WHATSAPP_DOM.md` - map of WhatsApp Web DOM / selectors / CSS vars. Read before touching selectors
+- `README.md` - user docs
+
+## Rules
+- Select by `data-testid`, `role`, fixed ids. Never hashed classes (`x1n2...`). Never localized `aria-label` for logic.
+- WhatsApp is React + virtualized lists. Re-apply with MutationObserver (debounced). Keep original value so turning off restores stock.
+- Never auto-click chats or auto-send messages (read receipts, ban risk).
+- Contact record fields: `alias`, `dp`, `priv`, `tagE`, `tagC`, `wp`. Keyed by chat name as shown.
+- Keep content.js dependency-free. No external requests, no analytics.
+- Keep the name "Privacy Custom Tweaks". Do not add "Plus", "Pro", "Premium" wording.
+
+## Test
+No test framework. Quick checks:
+- `node --check content.js && node --check popup/popup.js`
+- `python3 -c "import json;json.load(open('manifest.json'))"`
+- Real test: `chrome://extensions` > Developer mode > Load unpacked > reload WhatsApp tab.
+- Headless smoke test: mock WhatsApp-like DOM + inject content.js (falls back to localStorage without `chrome.storage`).
+
+## Git
+Repo: github.com/muhammad-talha-adil/wa-privacy-custom-tweaks (public, branch `main`).
+Commit as muhammad-talha-adil. Do not commit secrets or `.claude/settings.local.json`.

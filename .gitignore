@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Node / build
+node_modules/
+dist/
+*.zip
+*.crx
+*.pem
+npm-debug.log*
+
+# Secrets / local env
+.env
+.env.*
+
+# Claude Code local files (CLAUDE.md stays tracked)
+.claude/settings.local.json
+.claude/*.local.*
