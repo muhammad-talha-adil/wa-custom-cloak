@@ -1,0 +1,13 @@
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{width:290px;margin:0;padding:14px;background:#17191a;color:#ececec;font-size:13px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.head small{display:block;color:#8d9396;font-size:11px}
+.logo{width:34px;height:34px;border-radius:10px;background:#21c063;display:grid;place-items:center;font-size:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff14;margin-bottom:10px}
+.row small{display:block;color:#8d9396;font-size:11px;margin-top:2px}
+.tg{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:22px;background:#4a4d4f;position:relative;cursor:pointer;flex:none;transition:.15s;margin:0}
+.tg::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+.tg:checked{background:#21c063}.tg:checked::after{left:18px}
+.btn{display:block;width:100%;margin-top:8px;background:#ffffff14;border:0;color:#fff;border-radius:9px;padding:10px;cursor:pointer;font-size:13px}
+.btn:hover{background:#ffffff22}.btn.pri{background:#21c063;color:#052e16;font-weight:600}
+#st{color:#8d9396;font-size:11.5px;min-height:14px;margin:10px 0 0}
