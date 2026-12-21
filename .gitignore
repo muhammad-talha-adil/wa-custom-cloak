@@ -20,3 +20,4 @@ npm-debug.log*
 # Claude Code local files (CLAUDE.md stays tracked)
 .claude/settings.local.json
 .claude/*.local.*
+dist/

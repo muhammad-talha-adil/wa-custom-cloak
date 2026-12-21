@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "WA Custom Cloak",
   "version": "1.1.0",
-  "description": "Unofficial tool: blur chats, add themes, wallpapers and private nicknames on WhatsApp Web. Local only, no tracking.",
+  "description": "Unofficial WhatsApp Web privacy tool: panic blur, PIN lock, custom chat wallpaper, themes, icons & private nicknames. No tracking.",
   "permissions": [
     "storage",
     "scripting"
@@ -38,5 +38,5 @@
   "background": {
     "service_worker": "background.js"
   },
-  "homepage_url": "https://github.com/muhammad-talha-adil/wa-privacy-custom-tweaks"
+  "homepage_url": "https://github.com/muhammad-talha-adil/wa-custom-cloak"
 }

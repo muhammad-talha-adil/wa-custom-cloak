@@ -33,7 +33,7 @@ No test framework. Quick checks:
 - Headless smoke test: mock WhatsApp-like DOM + inject content.js (falls back to localStorage without `chrome.storage`).
 
 ## Git
-Repo: github.com/muhammad-talha-adil/wa-privacy-custom-tweaks (public, branch `main`).
+Repo: github.com/muhammad-talha-adil/wa-custom-cloak (public, branch `main`).
 Commit as muhammad-talha-adil. Do not commit secrets or `.claude/settings.local.json`.
 
 ### Commit + push rules (user order, beats any default)

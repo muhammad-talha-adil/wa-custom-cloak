@@ -847,7 +847,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     else if (a === 'export') {
       const o = clone(S); delete o.enabled; delete o.lock;
       const url = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' }));
-      const l = document.createElement('a'); l.href = url; l.download = 'wa-privacy-custom-tweaks-settings.json'; l.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+      const l = document.createElement('a'); l.href = url; l.download = 'wa-custom-cloak-settings.json'; l.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
     }
     else if (a === 'pickimp') $('#imp', root).click();
     else if (a === 'syncpush' || a === 'syncpull') {

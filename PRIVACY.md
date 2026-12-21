@@ -12,4 +12,4 @@ WA Custom Cloak does **not** collect, transmit, sell or share any data.
 
 This is an unofficial tool and is not affiliated with WhatsApp or Meta.
 
-Contact: open an issue at https://github.com/muhammad-talha-adil/wa-privacy-custom-tweaks/issues
+Contact: open an issue at https://github.com/muhammad-talha-adil/wa-custom-cloak/issues

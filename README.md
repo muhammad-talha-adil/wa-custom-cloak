@@ -28,7 +28,7 @@ and give contacts **private nicknames** that only you see. No account, no server
 | <img src="docs/screenshots/panel-wall.png" width="260" alt="Custom WhatsApp Web chat wallpaper picker"> | <img src="docs/screenshots/panel-icons.png" width="260" alt="WhatsApp Web icon packs"> | <img src="docs/screenshots/panel-contacts.png" width="260" alt="Private contact nicknames and tags"> |
 
 ## Install (unpacked)
-1. Download or clone this repo: `git clone https://github.com/muhammad-talha-adil/wa-privacy-custom-tweaks.git`
+1. Download or clone this repo: `git clone https://github.com/muhammad-talha-adil/wa-custom-cloak.git`
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and pick the project folder.
 4. Open https://web.whatsapp.com. A shield button appears at the bottom right. No reload needed.
