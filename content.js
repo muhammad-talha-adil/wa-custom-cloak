@@ -31,7 +31,7 @@
 
   /* ---------------------------------------------------------------- settings */
   const PRESETS = {
-    'wa-dark':  { name: 'WhatsApp Dark', c: { accent: '#21C063', bg: '#161717', bar: '#1D1F1F', incoming: '#242626', outgoing: '#144D37', text: '#FAFAFA', sub: '#9AA0A0' } },
+    'wa-dark':  { name: 'Classic Dark', c: { accent: '#21C063', bg: '#161717', bar: '#1D1F1F', incoming: '#242626', outgoing: '#144D37', text: '#FAFAFA', sub: '#9AA0A0' } },
     midnight:   { name: 'Midnight Blue', c: { accent: '#5B8DEF', bg: '#0E1621', bar: '#17212B', incoming: '#1F2C3A', outgoing: '#2B5278', text: '#F1F5F9', sub: '#8FA3B8' } },
     purple:     { name: 'Purple Night',  c: { accent: '#B388FF', bg: '#14101F', bar: '#1D1730', incoming: '#271F3E', outgoing: '#4A2C8A', text: '#F5F0FF', sub: '#A99BC9' } },
     rose:       { name: 'Rose',          c: { accent: '#FF6B9A', bg: '#1B1216', bar: '#26181E', incoming: '#33202A', outgoing: '#8A2C57', text: '#FFF0F5', sub: '#C79AAE' } },
@@ -110,7 +110,7 @@
     'push-pin': 'pin', 'notifications-off': 'mute', group: 'communities'
   };
   const PACKS = {
-    original: { name: 'Original', note: 'Default WhatsApp icons' },
+    original: { name: 'Original', note: 'Original icons' },
     line:  { name: 'Line',     w: 1.8, f: 'fill="none"' },
     bold:  { name: 'Bold',     w: 2.7, f: 'fill="none"' },
     duo:   { name: 'Duotone',  w: 1.7, f: 'fill="currentColor" fill-opacity=".22"' },
@@ -659,7 +659,7 @@ ${sw('theme.hideDoodle', 'Hide chat wallpaper image')}
       }).join('');
       return `<div class="seg"><button class="${wTarget === 'all' ? 'on' : ''}" data-act="wtarget" data-id="all">All chats</button><button class="${wTarget === 'chat' ? 'on' : ''}" data-act="wtarget" data-id="chat">This chat${cn ? ': ' + esc(cn.length > 16 ? cn.slice(0, 15) + '…' : cn) : ''}</button></div>
 ${nochat ? '<div class="note">Open a chat in WhatsApp first, then its own wallpaper can be set here.</div>' : `
-<div class="wprev" style="background:${m === 'default' ? '#222' : wBg(w)}"><span>${m === 'default' ? 'WhatsApp default' : 'Preview'}</span><i style="background:rgba(0,0,0,${(w.dim || 0) / 100})"></i></div>
+<div class="wprev" style="background:${m === 'default' ? '#222' : wBg(w)}"><span>${m === 'default' ? 'Original look' : 'Preview'}</span><i style="background:rgba(0,0,0,${(w.dim || 0) / 100})"></i></div>
 <h4>Pick a look</h4>
 <div class="wgrid"><button class="wsw def ${m === 'default' ? 'on' : ''}" data-act="wpreset" data-id="default"><span>Default</span></button>${cards}<button class="wsw pic ${m === 'image' ? 'on' : ''}" data-act="wpick"><span>🖼 My picture</span></button></div>
 ${m !== 'default' ? `<h4>Fine tune</h4>

@@ -1,4 +1,6 @@
-# Privacy Custom Tweaks for WhatsApp Web
+# Privacy Custom Tweaks
+
+> Unofficial add-on for WhatsApp Web. Not affiliated with, endorsed by or sponsored by WhatsApp or Meta. "WhatsApp" is a trademark of its owner.
 
 Chrome / Edge / Brave extension (Manifest V3). Original code, no network access, no tracking.
 Everything is stored in `chrome.storage.local` on your own browser.
