@@ -427,54 +427,70 @@
 
   const PANEL_CSS = `
 :host{all:initial}*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.fab{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;border:0;background:#a78bfa;color:#1b0b40;cursor:pointer;display:grid;place-items:center;opacity:.5;box-shadow:0 2px 10px #0007;transition:.15s}
-.fab:hover{opacity:1;transform:scale(1.07)}.fab svg{width:22px;height:22px}
-.panel{position:fixed;right:14px;bottom:62px;width:380px;max-height:min(700px,calc(100vh - 80px));display:flex;flex-direction:column;background:#17191a;color:#ececec;border:1px solid #ffffff22;border-radius:14px;box-shadow:0 12px 40px #000b;font-size:13px;overflow:hidden}
+.fab{position:fixed;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,#a78bfa,#22d3ee);color:#1b0b40;cursor:pointer;display:grid;place-items:center;opacity:.55;box-shadow:0 4px 14px #0008;transition:.15s}
+.fab:hover{opacity:1;transform:scale(1.08)}.fab svg{width:22px;height:22px}
+.panel{position:fixed;right:12px;bottom:66px;width:min(410px,calc(100vw - 24px));max-height:min(720px,calc(100vh - 84px));display:flex;flex-direction:column;background:#100e1f;color:#ecebf7;border:1px solid #ffffff1f;border-radius:18px;box-shadow:0 18px 50px #000c;font-size:13px;overflow:hidden}
 .panel[hidden]{display:none}
-.hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #ffffff14;font-size:14px}.sp{flex:1}
-.x{background:none;border:0;color:#aaa;font-size:16px;cursor:pointer}
-.tabs{display:flex;gap:2px;padding:6px 8px;border-bottom:1px solid #ffffff14}
-.tabs button{flex:1;background:none;border:0;color:#aaa;padding:7px 2px;border-radius:8px;cursor:pointer;font-size:12.5px}
-.tabs button.on{background:#ffffff16;color:#fff}
-.bd{padding:6px 14px 14px;overflow:auto}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff0d}
-.row small{display:block;color:#8d9396;font-size:11px;margin-top:2px}.row.col{flex-direction:column;align-items:stretch;gap:6px}
-.row em{font-style:normal;color:#a78bfa;float:right}
-h4{margin:14px 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8d9396}
-input.tg{appearance:none;-webkit-appearance:none;width:34px;height:20px;border-radius:20px;background:#4a4d4f;position:relative;cursor:pointer;flex:none;transition:.15s;margin:0}
-input.tg::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
-input.tg:checked{background:#a78bfa}input.tg:checked::after{left:16px}
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:14px 16px;background:linear-gradient(135deg,#7c3aed33,#06b6d422);border-bottom:1px solid #ffffff14;font-size:14.5px}.sp{flex:1}
+.x{width:28px;height:28px;border-radius:8px;background:#ffffff10;border:0;color:#bbb;font-size:13px;cursor:pointer}.x:hover{background:#ffffff22;color:#fff}
+.tabs{flex:none;display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid #ffffff14;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1;min-width:max-content;background:none;border:0;color:#a3a0bf;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:12.5px;white-space:nowrap;transition:.15s}
+.tabs button:hover{color:#fff}
+.tabs button.on{background:linear-gradient(135deg,#a78bfa40,#22d3ee30);color:#fff;font-weight:600}
+.bd{padding:6px 16px 16px;overflow:auto;scrollbar-width:thin}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff0d;min-height:46px}
+.row small{display:block;color:#8d8aa8;font-size:11px;margin-top:2px}.row.col{flex-direction:column;align-items:stretch;gap:8px}
+.row em{font-style:normal;color:#22d3ee;float:right}
+h4{margin:18px 0 6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8d8aa8}
+input.tg{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:22px;background:#4a4866;position:relative;cursor:pointer;flex:none;transition:.15s;margin:0}
+input.tg::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+input.tg:checked{background:linear-gradient(135deg,#a78bfa,#22d3ee)}input.tg:checked::after{left:19px}
 input[type=range]{width:100%;accent-color:#a78bfa}
-input[type=color]{width:44px;height:26px;border:0;padding:0;background:none;cursor:pointer}
-input[type=text],select{width:100%;background:#0f1112;border:1px solid #ffffff22;color:#fff;border-radius:8px;padding:8px 10px;font-size:13px;outline:none}
-input[type=text]:focus,select:focus{border-color:#a78bfa}
-.btn{background:#ffffff14;border:0;color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:12.5px}.btn:hover{background:#ffffff22}
-.btn.pri{background:#a78bfa;color:#1b0b40;font-weight:600}.btn.danger{color:#ff8a8a}
+input[type=color]{width:46px;height:38px;border:1px solid #ffffff22;border-radius:10px;padding:3px;background:#0b0a16;cursor:pointer;flex:none}
+input[type=text],select{width:100%;height:38px;background:#0b0a16;border:1px solid #ffffff22;color:#fff;border-radius:10px;padding:0 12px;font-size:13px;outline:none;transition:.15s}
+input[type=text]:focus,select:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa25}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;background:#ffffff12;border:1px solid #ffffff10;color:#fff;border-radius:10px;padding:0 14px;cursor:pointer;font-size:12.5px;white-space:nowrap;transition:.15s}.btn:hover{background:#ffffff22}
+.btn.pri{background:linear-gradient(135deg,#7c3aed,#06b6d4);border-color:transparent;color:#fff;font-weight:700;box-shadow:0 6px 16px #7c3aed55}.btn.pri:hover{filter:brightness(1.12)}
+.btn.danger{color:#fda4af}.btn.danger:hover{background:#fb718526}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
-.chip{display:flex;align-items:center;gap:8px;background:#ffffff0a;border:1px solid #ffffff1a;color:#eee;border-radius:9px;padding:7px 8px;cursor:pointer;font-size:12px;text-align:left}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.chip{display:flex;align-items:center;gap:8px;background:#ffffff0a;border:1px solid #ffffff1a;color:#eee;border-radius:11px;padding:9px 10px;cursor:pointer;font-size:12px;text-align:left;transition:.15s}
 .chip.on{border-color:#a78bfa;background:#a78bfa24}
 .sw{display:flex;border-radius:5px;overflow:hidden;flex:none}.sw i{width:11px;height:20px;display:block}
-.packs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.pack{border:1px solid #ffffff22;border-radius:10px;padding:9px;cursor:pointer;background:#ffffff08;color:#eee;text-align:left}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pack{border:1px solid #ffffff22;border-radius:12px;padding:11px;cursor:pointer;background:#ffffff08;color:#eee;text-align:left;transition:.15s}
 .pack.on{border-color:#a78bfa;background:#a78bfa24}.pack b{font-size:12.5px}
-.pv{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-height:20px;font-size:11px;color:#9aa}.pv svg{width:20px;height:20px;color:#eee}
-.dp{display:flex;align-items:center;gap:12px;margin:10px 0}
-.dp img,.dp .ph{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#2a2d2e;display:grid;place-items:center;color:#777;font-size:11px}
-.lbl{display:block;margin:10px 0 4px;color:#9aa0a3;font-size:11.5px}
-.li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff0d}
-.li img,.li .ph{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#2a2d2e;flex:none}
-.li .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li .t small{color:#8d9396;display:block}
-.note{color:#8d9396;font-size:11.5px;line-height:1.5;margin:8px 0}
-.msg{color:#a78bfa;font-size:12px;min-height:16px;margin-top:8px}
-kbd{background:#ffffff18;border-radius:4px;padding:1px 5px;font-size:11px}
-.lock{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,10,10,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:5}
+.pv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:20px;font-size:11px;color:#9aa}.pv svg{width:20px;height:20px;color:#eee}
+.lbl{display:block;margin:0 0 6px;color:#a3a0bf;font-size:11.5px}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff0d}
+.li img,.li .ph{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#2a2840;flex:none}
+.li .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li .t small{color:#8d8aa8;display:block}
+.note{color:#8d8aa8;font-size:11.5px;line-height:1.55;margin:10px 0}
+.msg{color:#22d3ee;font-size:12px;min-height:16px;margin:10px 0 0}
+kbd{background:#ffffff18;border-radius:5px;padding:1px 6px;font-size:11px}
+/* form layout (Contacts tab) */
+.grp{background:#ffffff08;border:1px solid #ffffff10;border-radius:14px;padding:12px;margin-top:10px}
+.gt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#a78bfa;font-weight:700;margin:0 0 10px}
+.grp .lbl:not(:first-of-type){margin-top:12px}
+.inl{display:flex;gap:8px;align-items:center}.inl>input[type=text]{flex:1;min-width:0}.inl .fl{flex:1}
+.dp{display:flex;align-items:center;gap:14px;margin:0}
+.dp img,.dp .ph{width:60px;height:60px;border-radius:50%;object-fit:cover;background:#2a2840;display:grid;place-items:center;color:#7f7c9c;font-size:11px;flex:none}
+.dp.wp img,.dp.wp .ph{border-radius:12px;width:60px;height:60px}
+.dp .btns{margin:0;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dp .btns .btn{padding:0 8px;width:100%}
+.stat{color:#8d8aa8;font-size:11px;margin-top:8px}
+.bar{position:sticky;bottom:-16px;display:flex;gap:10px;margin:14px -16px 0;padding:12px 16px;background:linear-gradient(0deg,#100e1f 70%,#100e1f00);z-index:2}
+.bar .btn{flex:1}.bar .btn.pri{flex:2}
+/* lock screen */
+.lock{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,6,20,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:5}
 .lock[hidden]{display:none}
-.lk{width:290px;background:#17191a;border:1px solid #ffffff22;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;align-items:stretch;color:#eee;text-align:center;box-shadow:0 12px 40px #000b}
-.lki{width:44px;height:44px;border-radius:12px;background:#a78bfa;color:#1b0b40;display:grid;place-items:center;margin:0 auto}.lki svg{width:26px;height:26px}
-.lkm{color:#ff8a8a;font-size:12px;min-height:16px}
+.lk{width:min(300px,calc(100vw - 32px));background:#100e1f;border:1px solid #ffffff22;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:stretch;color:#eee;text-align:center;box-shadow:0 18px 50px #000c}
+.lki{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#a78bfa,#22d3ee);color:#1b0b40;display:grid;place-items:center;margin:0 auto}.lki svg{width:26px;height:26px}
+.lkm{color:#fda4af;font-size:12px;min-height:16px}
 .sm{width:auto!important;display:inline-block}
-.lk input,.bd input[type=password]{width:100%;background:#0f1112;border:1px solid #ffffff22;color:#fff;border-radius:8px;padding:8px 10px;font-size:14px;outline:none;text-align:center}
+.lk input,.bd input[type=password]{width:100%;height:40px;background:#0b0a16;border:1px solid #ffffff22;color:#fff;border-radius:10px;padding:0 12px;font-size:14px;outline:none;text-align:center}
+@media (max-width:480px){.panel{right:8px;left:8px;width:auto;bottom:62px;max-height:calc(100vh - 78px)}.packs,.chips{grid-template-columns:1fr}}
+@media (max-height:560px){.panel{bottom:8px;max-height:calc(100vh - 16px)}}
 `;
   const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8 12s1.6-2.5 4-2.5S16 12 16 12s-1.6 2.5-4 2.5S8 12 8 12z"/></svg>';
 
@@ -608,20 +624,23 @@ ${m !== 'default' ? rng('theme.wallpaper.dim', 'Darken wallpaper', 0, 80, '%') :
       const saved = Object.entries(S.contacts).filter(([, c]) => hasE(c));
       const list = saved.map(([n, c]) => `<div class="li">${c.dp ? `<img src="${c.dp}">` : '<span class="ph"></span>'}<div class="t">${esc(c.alias || n)} ${esc(c.tagE || '')}<small>${esc(n)}${c.priv ? ' · ' + (c.priv === 'always' ? 'always blurred' : 'never blurred') : ''}${c.wp ? ' · wallpaper' : ''}</small></div><button class="btn" data-act="edit" data-name="${esc(n)}">Edit</button><button class="btn danger" data-act="del" data-name="${esc(n)}">✕</button></div>`).join('');
       return `<div class="note">Per-chat settings. Nicknames, pictures, tags and wallpapers only show on this screen while the extension is enabled. Other people never see them and WhatsApp's real data is not changed.</div>
-<span class="lbl">Chat (original name as WhatsApp shows it)</span>
-<input type="text" id="c-name" list="c-names" data-edit="name" value="${esc(edit.name)}" placeholder="Type or pick a chat"><datalist id="c-names">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-<div class="btns" style="margin-top:6px"><button class="btn" data-act="current">Use the open chat</button></div>
+<div class="form">
+<div class="grp"><div class="gt">Chat</div>
+<span class="lbl">Original name, exactly as WhatsApp shows it</span>
+<div class="inl"><input type="text" id="c-name" list="c-names" data-edit="name" value="${esc(edit.name)}" placeholder="Type or pick a chat"><button class="btn" data-act="current">Use open chat</button></div><datalist id="c-names">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
 <span class="lbl">Nickname to show</span>
-<input type="text" data-edit="alias" value="${esc(edit.alias)}" placeholder="e.g. Ali (work)">
-<div class="dp">${edit.dp ? `<img src="${edit.dp}">` : '<div class="ph">no DP</div>'}<div class="btns" style="margin:0"><button class="btn" data-act="pickdp">Choose picture</button><button class="btn danger" data-act="rmdp">Remove</button></div></div>
-<span class="lbl">Privacy for this chat</span>
-<select data-edit="priv"><option value="" ${edit.priv === '' ? 'selected' : ''}>Follow the global blur settings</option><option value="always" ${edit.priv === 'always' ? 'selected' : ''}>Always blur this chat</option><option value="never" ${edit.priv === 'never' ? 'selected' : ''}>Never blur this chat</option></select>
-<span class="lbl">Tag in the chat list (emoji and color bar)</span>
-<div class="btns" style="margin-top:0;align-items:center"><input type="text" data-edit="tagE" maxlength="4" value="${esc(edit.tagE)}" placeholder="⭐" style="width:70px"><input type="color" data-edit="tagC" value="${edit.tagC || '#ffcc00'}"><button class="btn" data-act="clearTagC">${edit.tagC ? 'No color bar' : 'Color bar off'}</button></div>
-<span class="lbl">Wallpaper for this chat</span>
-<div class="btns" style="margin-top:0;align-items:center"><button class="btn" data-act="pickcwp">Choose picture</button><button class="btn danger" data-act="rmcwp">Remove</button><span class="note" style="margin:0">${edit.wp ? 'picture set' : 'none'}</span></div>
+<input type="text" data-edit="alias" value="${esc(edit.alias)}" placeholder="e.g. Ali (work)"></div>
+<div class="grp"><div class="gt">Profile picture</div>
+<div class="dp">${edit.dp ? `<img src="${edit.dp}">` : '<div class="ph">no DP</div>'}<div class="btns"><button class="btn" data-act="pickdp">Choose</button><button class="btn danger" data-act="rmdp">Remove</button></div></div></div>
+<div class="grp"><div class="gt">Privacy</div>
+<select data-edit="priv"><option value="" ${edit.priv === '' ? 'selected' : ''}>Follow the global blur settings</option><option value="always" ${edit.priv === 'always' ? 'selected' : ''}>Always blur this chat</option><option value="never" ${edit.priv === 'never' ? 'selected' : ''}>Never blur this chat</option></select></div>
+<div class="grp"><div class="gt">Tag in chat list</div>
+<div class="inl"><input type="text" data-edit="tagE" maxlength="4" value="${esc(edit.tagE)}" placeholder="⭐" style="width:64px;flex:none;text-align:center"><input type="color" data-edit="tagC" value="${edit.tagC || '#ffcc00'}"><button class="btn fl" data-act="clearTagC">${edit.tagC ? 'Remove color bar' : 'Color bar off'}</button></div></div>
+<div class="grp"><div class="gt">Chat wallpaper</div>
+<div class="dp wp">${edit.wp ? `<img src="${edit.wp}">` : '<div class="ph">none</div>'}<div class="btns"><button class="btn" data-act="pickcwp">Choose</button><button class="btn danger" data-act="rmcwp">Remove</button></div></div></div>
 <input type="file" id="c-file" accept="image/*" hidden><input type="file" id="c-wp" accept="image/*" hidden>
-<div class="btns"><button class="btn pri" data-act="savec">Save</button><button class="btn" data-act="clearc">Clear form</button></div>
+<div class="bar"><button class="btn pri" data-act="savec">Save</button><button class="btn" data-act="clearc">Clear form</button></div>
+</div>
 <div class="msg">${esc(msg)}</div>
 <h4>Saved (${saved.length})</h4>${list || '<div class="note">Nothing saved yet.</div>'}`;
     }
