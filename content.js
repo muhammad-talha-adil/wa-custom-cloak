@@ -896,7 +896,15 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
       if (!m) return;
       if (m.type === 'openPanel') { if (S.enabled) openPanel(true); reply({ ok: true }); }
       else if (m.type === 'panic') { if (S.enabled) togglePanic(); reply({ ok: true, panic }); }
-      else if (m.type === 'lock') { if (S.enabled) { if (!S.lock.hash) openPanel(true); lockNow(); } reply({ ok: true }); }
+      else if (m.type === 'lock') {
+        if (S.enabled) {
+          if (!S.lock.hash) {
+            tab = 'privacy'; msg = 'Set a PIN here first. After that, Lock now works.'; openPanel(true);
+            setTimeout(() => { const i = root && root.querySelector('#pin-new'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 60);
+          } else lockNow();
+        }
+        reply({ ok: true, needPin: !S.lock.hash });
+      }
       else if (m.type === 'state') reply({ enabled: S.enabled, panic });
     });
   }

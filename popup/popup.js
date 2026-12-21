@@ -80,11 +80,19 @@ function fireAndClose(type) {
   chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
     const t = tabs[0];
     if (!t || !/^https:\/\/web\.whatsapp\.com\//.test(t.url || '')) { $('st').textContent = 'Open web.whatsapp.com in this tab first.'; return; }
-    chrome.tabs.sendMessage(t.id, { type }, () => {
-      if (!chrome.runtime.lastError) return window.close();
+    const handle = r => {
+      if (chrome.runtime.lastError || !r || !r.ok) {
+        // no answer = the page still runs an old copy of the script
+        $('st').textContent = 'WhatsApp tab has an old script. Reload that tab once (F5).';
+        return;
+      }
+      window.close();
+    };
+    chrome.tabs.sendMessage(t.id, { type }, r => {
+      if (!chrome.runtime.lastError) return handle(r);
       chrome.scripting.executeScript({ target: { tabId: t.id }, files: ['content.js'] }, () => {
         if (chrome.runtime.lastError) { $('st').textContent = 'Could not reach WhatsApp. Reload the tab once.'; return; }
-        setTimeout(() => chrome.tabs.sendMessage(t.id, { type }, () => { void chrome.runtime.lastError; window.close(); }), 450);
+        setTimeout(() => chrome.tabs.sendMessage(t.id, { type }, handle), 450);
       });
     });
   });
