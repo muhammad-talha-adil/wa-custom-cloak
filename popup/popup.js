@@ -48,6 +48,11 @@ $('blur').addEventListener('input', () => {
 });
 $('blur').addEventListener('change', saveState);
 
+const NEED_RELOAD = 'Extension is outdated. Open chrome://extensions and press the reload icon on this extension, then reload WhatsApp once.';
+function inject(tabId, cb) {
+  if (!chrome.scripting) { $('st').textContent = NEED_RELOAD; return; }
+  chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] }, cb);
+}
 function send(tabId, type, done) {
   chrome.tabs.sendMessage(tabId, { type }, r => {
     if (chrome.runtime.lastError) return done(false);
@@ -68,7 +73,7 @@ function toTab(type, after) {
     send(t.id, type, ok => {
       if (ok) return finish(true);
       // page was open before the extension loaded: inject now, no reload needed
-      chrome.scripting.executeScript({ target: { tabId: t.id }, files: ['content.js'] }, () => {
+      inject(t.id, () => {
         if (chrome.runtime.lastError) return finish(false);
         setTimeout(() => send(t.id, type, finish), 450);
       });
@@ -90,7 +95,7 @@ function fireAndClose(type) {
     };
     chrome.tabs.sendMessage(t.id, { type }, r => {
       if (!chrome.runtime.lastError) return handle(r);
-      chrome.scripting.executeScript({ target: { tabId: t.id }, files: ['content.js'] }, () => {
+      inject(t.id, () => {
         if (chrome.runtime.lastError) { $('st').textContent = 'Could not reach WhatsApp. Reload the tab once.'; return; }
         setTimeout(() => chrome.tabs.sendMessage(t.id, { type }, handle), 450);
       });

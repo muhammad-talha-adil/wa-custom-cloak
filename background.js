@@ -3,6 +3,7 @@
 const WA = 'https://web.whatsapp.com/*';
 
 async function injectAll() {
+  if (!chrome.scripting) return;
   const tabs = await chrome.tabs.query({ url: WA });
   for (const t of tabs) {
     try { await chrome.scripting.executeScript({ target: { tabId: t.id }, files: ['content.js'] }); } catch (e) { /* tab not ready or discarded */ }
