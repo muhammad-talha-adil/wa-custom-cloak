@@ -5,17 +5,45 @@
 <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <div class="head">
-    <div class="logo">🛡</div>
-    <div><b>Privacy Custom Tweaks</b><small>for WhatsApp Web</small></div>
-  </div>
-  <label class="row">
-    <span>Extension enabled<small>Off = WhatsApp looks fully stock</small></span>
-    <input id="en" class="tg" type="checkbox" checked>
-  </label>
-  <button id="open" class="btn pri">Open settings panel</button>
-  <button id="panic" class="btn">Panic blur</button>
+  <div class="glow g1"></div><div class="glow g2"></div>
+
+  <header class="head">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    </div>
+    <div class="ttl"><b>Privacy Custom Tweaks</b><small>WhatsApp Web, your way</small></div>
+    <label class="pill" id="pill" title="Master switch">
+      <input id="en" type="checkbox" checked><span class="dot"></span><span id="pt">ON</span>
+    </label>
+  </header>
+
+  <main id="body">
+    <section class="card">
+      <div class="cap">Blur these <span id="cnt">0/6</span></div>
+      <div class="tiles" id="tiles">
+        <button class="tile" data-k="names"><i>👤</i><span>Names</span></button>
+        <button class="tile" data-k="previews"><i>💬</i><span>Previews</span></button>
+        <button class="tile" data-k="avatars"><i>🖼</i><span>Photos</span></button>
+        <button class="tile" data-k="messages"><i>✉️</i><span>Messages</span></button>
+        <button class="tile" data-k="media"><i>🎞</i><span>Media</span></button>
+        <button class="tile" data-k="compose"><i>⌨️</i><span>Typing</span></button>
+      </div>
+      <div class="sl">
+        <span>Blur</span>
+        <input id="blur" type="range" min="2" max="20" value="8">
+        <b id="bv">8px</b>
+      </div>
+    </section>
+
+    <div class="acts">
+      <button id="panic" class="act danger"><i>⚡</i><span>Panic blur</span><kbd>Alt+Shift+H</kbd></button>
+      <button id="lock" class="act"><i>🔒</i><span>Lock now</span><kbd>Alt+Shift+L</kbd></button>
+    </div>
+    <button id="open" class="main">Open full settings <kbd>Alt+Shift+S</kbd></button>
+  </main>
+
   <p id="st"></p>
+  <footer>Themes · Icons · Nicknames · PIN lock are in full settings. Nothing leaves your browser.</footer>
   <script src="popup.js"></script>
 </body>
 </html>
