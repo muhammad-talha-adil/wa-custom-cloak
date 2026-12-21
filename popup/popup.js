@@ -48,25 +48,36 @@ $('blur').addEventListener('input', () => {
 });
 $('blur').addEventListener('change', saveState);
 
-function toTab(type, done) {
+function send(tabId, type, done) {
+  chrome.tabs.sendMessage(tabId, { type }, r => {
+    if (chrome.runtime.lastError) return done(false);
+    done(true, r);
+  });
+}
+function toTab(type, after) {
   chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
     const t = tabs[0];
     if (!t || !/^https:\/\/web\.whatsapp\.com\//.test(t.url || '')) {
       $('st').textContent = 'Open web.whatsapp.com in this tab first.';
       return;
     }
-    chrome.tabs.sendMessage(t.id, { type }, r => {
-      if (chrome.runtime.lastError) $('st').textContent = 'Reload the WhatsApp Web tab once, then try again.';
-      else if (done) done(r);
-      else window.close();
+    const finish = (ok, r) => {
+      if (!ok) { $('st').textContent = 'Could not reach WhatsApp. Reload the tab once.'; return; }
+      if (after) after(r); else window.close();
+    };
+    send(t.id, type, ok => {
+      if (ok) return finish(true);
+      // page was open before the extension loaded: inject now, no reload needed
+      chrome.scripting.executeScript({ target: { tabId: t.id }, files: ['content.js'] }, () => {
+        if (chrome.runtime.lastError) return finish(false);
+        setTimeout(() => send(t.id, type, finish), 450);
+      });
     });
   });
 }
 $('open').addEventListener('click', () => toTab('openPanel'));
 $('lock').addEventListener('click', () => toTab('lock'));
-$('panic').addEventListener('click', () => toTab('panic', () => {
-  $('panic').classList.toggle('live');
-}));
+$('panic').addEventListener('click', () => toTab('panic', () => $('panic').classList.toggle('live')));
 
 // show whether panic blur is currently active
 chrome.tabs.query({ active: true, currentWindow: true }, tabs => {

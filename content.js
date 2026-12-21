@@ -4,7 +4,9 @@
  */
 (() => {
   'use strict';
-  if (window.__WAPX__) return;
+  if (window.__WAPX__) return;                       // already running in this page: nothing to do
+  // An older copy (from before an extension reload/update) may still be alive but cut off. Tell it to clean up.
+  document.dispatchEvent(new CustomEvent('wapx-takeover'));
 
   const CH = typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local;
   const KEY = 'wapx', KEY_EN = 'wapx_enabled';
@@ -818,6 +820,11 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
       else if (m && m.type === 'state') reply({ enabled: S.enabled, panic });
     });
   }
+
+  document.addEventListener('wapx-takeover', () => {
+    S.enabled = false; teardown();
+    if (host) { host.remove(); host = null; }
+  });
 
   /* ---------------------------------------------------------------- boot */
   window.__WAPX__ = { get S() { return S; }, applyAll, openPanel, togglePanic, lockNow, render, processNode, teardown, setEnabled(v) { S.enabled = v; store.save(S); applyAll(); render(); }, setTab(t) { tab = t; render(); } };
