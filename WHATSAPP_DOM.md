@@ -295,7 +295,7 @@ const probe = v => { const d = document.createElement('div'); d.style.color = v;
 
 ---
 
-## 11. Selector cheat sheet (what Privacy Custom Tweaks uses)
+## 11. Selector cheat sheet (what WA Custom Cloak uses)
 
 | Goal | Selector |
 |---|---|
