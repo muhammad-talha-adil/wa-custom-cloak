@@ -295,7 +295,7 @@ const probe = v => { const d = document.createElement('div'); d.style.color = v;
 
 ---
 
-## 11. Selector cheat sheet (what Privacy Plus uses)
+## 11. Selector cheat sheet (what Privacy Custom Tweaks uses)
 
 | Goal | Selector |
 |---|---|
@@ -342,7 +342,7 @@ const probe = v => { const d = document.createElement('div'); d.style.color = v;
 7. Try CSS before coding it: in DevTools "Elements" add a rule, or paste a `<style>` via the console.
 
 ### Developing the extension in VS Code
-1. Open the `wa-privacy-plus` folder in VS Code. Edit `content.js` (all logic) and `popup/`.
+1. Open the `wa-privacy-custom-tweaks` folder in VS Code. Edit `content.js` (all logic) and `popup/`.
 2. `chrome://extensions` > Developer mode > Load unpacked (once). After each edit press the reload icon on the extension card, then reload the WhatsApp tab.
 3. Debug: DevTools on the WhatsApp tab > Sources > "Content scripts" > your extension. `console.log` lines show in the page console.
 4. Quick experiments without reloading: paste snippets into the page console. `window.__WAPX__` exists only when the code was injected by hand, not in the real extension.

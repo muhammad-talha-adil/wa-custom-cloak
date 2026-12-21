@@ -1,4 +1,4 @@
-# Privacy Plus for WhatsApp Web
+# Privacy Custom Tweaks for WhatsApp Web
 
 Chrome / Edge / Brave extension (Manifest V3). Original code, no network access, no tracking.
 Everything is stored in `chrome.storage.local` on your own browser.
@@ -6,7 +6,7 @@ Everything is stored in `chrome.storage.local` on your own browser.
 ## Install (unpacked)
 1. Unzip this folder.
 2. Open `chrome://extensions`, turn on **Developer mode**.
-3. Click **Load unpacked** and pick the `wa-privacy-plus` folder.
+3. Click **Load unpacked** and pick the `wa-privacy-custom-tweaks` folder.
 4. Open (or reload) https://web.whatsapp.com. A green shield button appears at the bottom right.
 
 ## Features
