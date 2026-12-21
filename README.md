@@ -16,7 +16,7 @@ Per-chat override: always blur or never blur chosen chats. Hide the typing/onlin
 **PIN lock** - lock screen after N idle minutes, on opening WhatsApp, or on demand (Alt+Shift+L). It is a privacy cover, not strong security.
 
 **Theme** - 8 presets plus your own colors (accent, background, header/side bar/composer, bubbles, text). Bubble roundness, font,
-message text size. Chat wallpaper: solid color, gradient or your own picture for all chats, plus a different wallpaper per chat.
+message text size. Chat wallpaper has its own **Wallpaper** tab: 12 ready-made looks, your own color, gradient or picture, a darken slider, for all chats or just the open chat.
 
 **Icons** - replace WhatsApp's icons with another bundle: Line, Bold, Duotone, Soft fill, Emoji (or one custom color).
 

@@ -228,14 +228,14 @@
     }
     const w = t.wallpaper;
     if (w && w.mode !== 'default') {
-      const bg = w.mode === 'color' ? w.c1 : w.mode === 'gradient' ? `linear-gradient(${w.angle}deg,${w.c1},${w.c2})` : (w.image ? `url("${w.image}") center/cover no-repeat` : w.c1);
+      const bg = wBg(w);
       r.push(`html.wapx-wp [data-testid="conversation-panel-wrapper"]{background:${bg}!important}`);
       r.push('html.wapx-wp [data-testid="stock-wallpaper-image"]{display:none!important}');
       r.push(`html.wapx-wp [data-testid="stock-wallpaper-dim"]{background:rgba(0,0,0,${(w.dim || 0) / 100})!important}`);
     }
-    r.push('html #main[data-wapx-cwp]{background-image:var(--wapx-chat-wp)!important;background-size:cover!important;background-position:center!important}');
+    r.push('html #main[data-wapx-cwp]{background:var(--wapx-chat-wp)!important}');
     r.push('html #main[data-wapx-cwp] [data-testid="stock-wallpaper-image"]{display:none!important}');
-    r.push('html #main[data-wapx-cwp] [data-testid="stock-wallpaper-dim"]{background:rgba(0,0,0,.25)!important}');
+    r.push('html #main[data-wapx-cwp] [data-testid="stock-wallpaper-dim"]{background:var(--wapx-chat-dim,transparent)!important}');
     return r.join('\n');
   }
   function refreshStyle() {
@@ -247,11 +247,22 @@
     document.documentElement.classList.toggle('wapx-wp', !!(S.theme.wallpaper && S.theme.wallpaper.mode !== 'default'));
   }
 
+  /* ---------------------------------------------------------------- wallpaper helpers */
+  const WDEF = () => ({ mode: 'default', c1: '#1f2937', c2: '#7c3aed', angle: 160, image: '', dim: 0 });
+  const WALLS = [
+    ['Midnight', 'gradient', '#0f172a', '#312e81', 160], ['Aurora', 'gradient', '#134e5e', '#71b280', 150], ['Sunset', 'gradient', '#f12711', '#f5af19', 135],
+    ['Ocean', 'gradient', '#0575e6', '#021b79', 160], ['Berry', 'gradient', '#8e2de2', '#4a00e0', 150], ['Forest', 'gradient', '#0b3d2e', '#1f7a4d', 160],
+    ['Mint', 'gradient', '#d4fc79', '#96e6a1', 150], ['Peach', 'gradient', '#ffecd2', '#fcb69f', 150], ['Lavender', 'gradient', '#e0c3fc', '#8ec5fc', 150],
+    ['Slate', 'color', '#1e293b', '#1e293b', 0], ['Black', 'color', '#000000', '#000000', 0], ['Cream', 'color', '#f5efe6', '#f5efe6', 0]
+  ];
+  const wBg = w => w.mode === 'color' ? w.c1 : w.mode === 'gradient' ? `linear-gradient(${w.angle}deg,${w.c1},${w.c2})` : (w.image ? `url("${w.image}") center/cover no-repeat` : w.c1);
+  const wallOf = c => (c && c.wpx && c.wpx.mode && c.wpx.mode !== 'default') ? c.wpx : (c && c.wp ? { mode: 'image', image: c.wp, dim: 25 } : null);
+
   /* ---------------------------------------------------------------- contacts: nickname + DP */
   const EXCL = '[data-testid="selectable-text"],.selectable-text,[contenteditable],textarea,input,[data-testid="msg-meta"],#wapx-host';
   const origText = new WeakMap(), touched = new Set();
   const hasAlias = () => Object.values(S.contacts).some(c => c && c.alias);
-  const hasEntry = c => !!(c && (c.alias || c.dp || c.priv || c.tagE || c.tagC || c.wp));
+  const hasEntry = c => !!(c && (c.alias || c.dp || c.priv || c.tagE || c.tagC || c.wp || wallOf(c)));
 
   function processText(t) {
     const par = t.parentElement;
@@ -328,8 +339,14 @@
     if (ts) setAttr(ts, 'data-wapx-tag', c.tagE || '');
     if (main) {
       setAttr(main, 'data-wapx-priv', c.priv || '');
-      if (c.wp) { const v = `url("${c.wp}")`; setAttr(main, 'data-wapx-cwp', '1'); if (main.style.getPropertyValue('--wapx-chat-wp') !== v) main.style.setProperty('--wapx-chat-wp', v); }
-      else { setAttr(main, 'data-wapx-cwp', ''); if (main.style.getPropertyValue('--wapx-chat-wp')) main.style.removeProperty('--wapx-chat-wp'); }
+      const cw = wallOf(c);
+      if (cw) {
+        const v = wBg(cw), d = `rgba(0,0,0,${(cw.dim || 0) / 100})`;
+        setAttr(main, 'data-wapx-cwp', '1');
+        if (main.style.getPropertyValue('--wapx-chat-wp') !== v) main.style.setProperty('--wapx-chat-wp', v);
+        if (main.style.getPropertyValue('--wapx-chat-dim') !== d) main.style.setProperty('--wapx-chat-dim', d);
+      } else { setAttr(main, 'data-wapx-cwp', ''); main.style.removeProperty('--wapx-chat-wp'); main.style.removeProperty('--wapx-chat-dim'); }
+      if (panelOpen && tab === 'wall' && wTarget === 'chat' && currentChatName() !== wSeen) render();
     }
     // contact / group info panel (big picture is an SVG <image>)
     const dr = $('[data-testid="chat-info-drawer"]');
@@ -352,7 +369,7 @@
     $$('[data-wapx-dp]').forEach(el => { dpPut(el, el.getAttribute('data-wapx-src')); el.removeAttribute('data-wapx-dp'); el.removeAttribute('data-wapx-src'); });
     $$('[data-wapx-priv],[data-wapx-tag],[data-wapx-tagc],[data-wapx-cwp],[data-wapx-nav]').forEach(el => {
       ['data-wapx-priv', 'data-wapx-tag', 'data-wapx-tagc', 'data-wapx-cwp', 'data-wapx-nav'].forEach(a => el.removeAttribute(a));
-      el.style.removeProperty('--wapx-tag'); el.style.removeProperty('--wapx-chat-wp');
+      el.style.removeProperty('--wapx-tag'); el.style.removeProperty('--wapx-chat-wp'); el.style.removeProperty('--wapx-chat-dim');
     });
   }
   function applyContacts() {
@@ -422,6 +439,18 @@
   /* ---------------------------------------------------------------- UI (shadow DOM panel) */
   let host = null, root = null, fabEl = null, panelEl = null, lockEl = null, panelOpen = false, tab = 'privacy', msg = '';
   let locked = false, lastAct = Date.now();
+  let wTarget = 'all', wSeen = '';
+  function wObj(create) {
+    if (wTarget === 'all') return S.theme.wallpaper;
+    const n = currentChatName(); if (!n) return null;
+    let c = S.contacts[n];
+    if (!c || !c.wpx) { if (!create) return c && c.wp ? { ...WDEF(), mode: 'image', image: c.wp, dim: 25 } : null; c = S.contacts[n] = c || {}; c.wpx = c.wp ? { ...WDEF(), mode: 'image', image: c.wp, dim: 25 } : WDEF(); }
+    return c.wpx;
+  }
+  function wDone() {
+    if (wTarget === 'chat') { const n = currentChatName(), c = S.contacts[n]; if (c && !hasE(c)) delete S.contacts[n]; }
+    save(); refreshStyle(); applyContacts();
+  }
   const EMPTY = () => ({ name: '', alias: '', dp: '', priv: '', tagE: '', tagC: '', wp: '' });
   let edit = EMPTY();
   const get = k => k.split('.').reduce((o, x) => o && o[x], S);
@@ -436,7 +465,7 @@
 .hd{flex:none;display:flex;align-items:center;gap:8px;padding:14px 16px;background:linear-gradient(135deg,#7c3aed33,#06b6d422);border-bottom:1px solid #ffffff14;font-size:14.5px}.sp{flex:1}
 .x{width:28px;height:28px;border-radius:8px;background:#ffffff10;border:0;color:#bbb;font-size:13px;cursor:pointer}.x:hover{background:#ffffff22;color:#fff}
 .tabs{flex:none;display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid #ffffff14;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:1;min-width:max-content;background:none;border:0;color:#a3a0bf;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:12.5px;white-space:nowrap;transition:.15s}
+.tabs button{flex:1;min-width:max-content;background:none;border:0;color:#a3a0bf;padding:8px 7px;border-radius:10px;cursor:pointer;font-size:12.5px;white-space:nowrap;transition:.15s}
 .tabs button:hover{color:#fff}
 .tabs button.on{background:linear-gradient(135deg,#a78bfa40,#22d3ee30);color:#fff;font-weight:600}
 .bd{padding:6px 16px 16px;overflow:auto;scrollbar-width:thin}
@@ -483,6 +512,17 @@ kbd{background:#ffffff18;border-radius:5px;padding:1px 6px;font-size:11px}
 .stat{color:#8d8aa8;font-size:11px;margin-top:8px}
 .bar{position:sticky;bottom:-16px;display:flex;gap:10px;margin:14px -16px 0;padding:12px 16px;background:linear-gradient(0deg,#100e1f 70%,#100e1f00);z-index:2}
 .bar .btn{flex:1}.bar .btn.pri{flex:2}
+/* wallpaper tab */
+.seg{display:flex;background:#ffffff0d;border-radius:12px;padding:3px;gap:3px;margin-top:10px}
+.seg button{flex:1;height:34px;border:0;border-radius:9px;background:none;color:#a3a0bf;font-size:12.5px;cursor:pointer;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.seg button.on{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-weight:600}
+.wprev{position:relative;height:96px;border-radius:14px;margin-top:12px;border:1px solid #ffffff1f;overflow:hidden;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:11.5px;text-shadow:0 1px 4px #000b}
+.wprev i{position:absolute;inset:0}.wprev span{position:relative;z-index:1}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wsw{height:62px;border-radius:12px;border:2px solid transparent;cursor:pointer;color:#fff;font-size:11px;text-shadow:0 1px 3px #000c;display:flex;align-items:flex-end;padding:7px;text-align:left;background:#2a2840;transition:.15s}
+.wsw:hover{transform:translateY(-1px)}.wsw.on{border-color:#fff;box-shadow:0 0 0 2px #a78bfa}
+.wsw.def{background:repeating-linear-gradient(45deg,#2a2840,#2a2840 8px,#322f4d 8px,#322f4d 16px)}
+.wsw.pic{background:#ffffff10;border:2px dashed #ffffff33}
 /* lock screen */
 .lock{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,6,20,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:5}
 .lock[hidden]{display:none}
@@ -595,7 +635,6 @@ ${sw('lock.onLoad', 'Lock when WhatsApp opens')}
     }
     if (tab === 'theme') {
       const chips = Object.entries(PRESETS).map(([id, p]) => `<button class="chip ${S.theme.preset === id ? 'on' : ''}" data-act="preset" data-id="${id}"><span class="sw"><i style="background:${p.c.bg}"></i><i style="background:${p.c.incoming}"></i><i style="background:${p.c.outgoing}"></i><i style="background:${p.c.accent}"></i></span>${p.name}</button>`).join('');
-      const w = S.theme.wallpaper, m = w.mode;
       return `${sw('theme.on', 'Enable custom theme', 'turn off to get the stock look back')}
 <h4>Presets</h4><div class="chips">${chips}</div>
 <h4>Colors</h4>
@@ -607,13 +646,30 @@ ${rng('theme.radius', 'Bubble roundness', 0, 24)}
 <label class="row col"><span>Font</span><select data-k="theme.font">${Object.keys(FONTS).map(f => `<option value="${f}" ${S.theme.font === f ? 'selected' : ''}>${f[0].toUpperCase() + f.slice(1)}</option>`).join('')}</select></label>
 ${rng('theme.fontSize', 'Message text size', 0, 22, 'px', 'default')}
 ${sw('theme.hideDoodle', 'Hide chat wallpaper image')}
-<h4>Chat wallpaper (all chats)</h4>
-${sel('theme.wallpaper.mode', { label: 'Style', items: [['default', 'WhatsApp default'], ['color', 'Solid color'], ['gradient', 'Gradient'], ['image', 'My picture']] })}
-${m === 'color' || m === 'gradient' ? clr('theme.wallpaper.c1', m === 'gradient' ? 'Color 1' : 'Color') : ''}
-${m === 'gradient' ? clr('theme.wallpaper.c2', 'Color 2') + rng('theme.wallpaper.angle', 'Angle', 0, 360, 'deg') : ''}
-${m === 'image' ? `<div class="btns"><button class="btn" data-act="pickgwp">Choose picture</button>${w.image ? '<span class="note" style="margin:8px 0">picture set</span>' : ''}</div>` : ''}
-${m !== 'default' ? rng('theme.wallpaper.dim', 'Darken wallpaper', 0, 80, '%') : ''}
-<input type="file" id="g-wp" accept="image/*" hidden>`;
+<div class="note">Chat background colors, gradients and pictures are in the <b>Wallpaper</b> tab.</div>`;
+    }
+    if (tab === 'wall') {
+      const cn = currentChatName(); wSeen = cn;
+      const w = { ...WDEF(), ...(wObj(false) || {}) }, m = w.mode;
+      const nochat = wTarget === 'chat' && !cn;
+      const cards = WALLS.map(([n, md, c1, c2, ang], i) => {
+        const on = m === md && w.c1 === c1 && (md === 'color' || w.c2 === c2);
+        const bg = md === 'color' ? c1 : `linear-gradient(${ang}deg,${c1},${c2})`;
+        return `<button class="wsw ${on ? 'on' : ''}" data-act="wpreset" data-id="${i}" style="background:${bg}"><span>${n}</span></button>`;
+      }).join('');
+      return `<div class="seg"><button class="${wTarget === 'all' ? 'on' : ''}" data-act="wtarget" data-id="all">All chats</button><button class="${wTarget === 'chat' ? 'on' : ''}" data-act="wtarget" data-id="chat">This chat${cn ? ': ' + esc(cn.length > 16 ? cn.slice(0, 15) + '…' : cn) : ''}</button></div>
+${nochat ? '<div class="note">Open a chat in WhatsApp first, then its own wallpaper can be set here.</div>' : `
+<div class="wprev" style="background:${m === 'default' ? '#222' : wBg(w)}"><span>${m === 'default' ? 'WhatsApp default' : 'Preview'}</span><i style="background:rgba(0,0,0,${(w.dim || 0) / 100})"></i></div>
+<h4>Pick a look</h4>
+<div class="wgrid"><button class="wsw def ${m === 'default' ? 'on' : ''}" data-act="wpreset" data-id="default"><span>Default</span></button>${cards}<button class="wsw pic ${m === 'image' ? 'on' : ''}" data-act="wpick"><span>🖼 My picture</span></button></div>
+${m !== 'default' ? `<h4>Fine tune</h4>
+${m === 'color' || m === 'gradient' ? `<label class="row"><span>${m === 'gradient' ? 'Color 1' : 'Color'}</span><input type="color" data-w="c1" value="${w.c1}"></label>` : ''}
+${m === 'gradient' ? `<label class="row"><span>Color 2</span><input type="color" data-w="c2" value="${w.c2}"></label><label class="row col"><span>Angle<em data-v="w.angle">${w.angle}deg</em></span><input type="range" data-w="angle" data-unit="deg" min="0" max="360" value="${w.angle}"></label>` : ''}
+${m === 'image' ? `<div class="btns" style="margin-top:0"><button class="btn" data-act="wpick">${w.image ? 'Change picture' : 'Choose picture'}</button></div>` : ''}
+<label class="row col"><span>Darken<em data-v="w.dim">${w.dim || 0}%</em></span><input type="range" data-w="dim" data-unit="%" min="0" max="80" value="${w.dim || 0}"></label>` : ''}
+<div class="btns"><button class="btn danger" data-act="wreset">Back to default</button></div>`}
+<div class="note">${wTarget === 'chat' ? 'This wallpaper shows only in this chat and overrides the all-chats one.' : 'Applies to every chat that has no wallpaper of its own.'} Only you see it.</div>
+<input type="file" id="w-file" accept="image/*" hidden>`;
     }
     if (tab === 'icons') {
       const keys = ['chat', 'search', 'send', 'mic', 'smiley', 'attach'];
@@ -638,9 +694,8 @@ ${m !== 'default' ? rng('theme.wallpaper.dim', 'Darken wallpaper', 0, 80, '%') :
 <select data-edit="priv"><option value="" ${edit.priv === '' ? 'selected' : ''}>Follow the global blur settings</option><option value="always" ${edit.priv === 'always' ? 'selected' : ''}>Always blur this chat</option><option value="never" ${edit.priv === 'never' ? 'selected' : ''}>Never blur this chat</option></select></div>
 <div class="grp"><div class="gt">Tag in chat list</div>
 <div class="inl"><input type="text" data-edit="tagE" maxlength="4" value="${esc(edit.tagE)}" placeholder="⭐" style="width:64px;flex:none;text-align:center"><input type="color" data-edit="tagC" value="${edit.tagC || '#ffcc00'}"><button class="btn fl" data-act="clearTagC">${edit.tagC ? 'Remove color bar' : 'Color bar off'}</button></div></div>
-<div class="grp"><div class="gt">Chat wallpaper</div>
-<div class="dp wp">${edit.wp ? `<img src="${edit.wp}">` : '<div class="ph">none</div>'}<div class="btns"><button class="btn" data-act="pickcwp">Choose</button><button class="btn danger" data-act="rmcwp">Remove</button></div></div></div>
-<input type="file" id="c-file" accept="image/*" hidden><input type="file" id="c-wp" accept="image/*" hidden>
+<div class="grp"><div class="gt">Chat wallpaper</div><div class="inl"><button class="btn fl" data-act="gotowall">Set wallpaper for this chat</button></div></div>
+<input type="file" id="c-file" accept="image/*" hidden>
 <div class="bar"><button class="btn pri" data-act="savec">Save</button><button class="btn" data-act="clearc">Clear form</button></div>
 </div>
 <div class="msg">${esc(msg)}</div>
@@ -660,7 +715,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     if (!panelEl) return;
     panelEl.hidden = !panelOpen;
     if (!panelOpen) return;
-    const T = [['privacy', 'Privacy'], ['theme', 'Theme'], ['icons', 'Icons'], ['contacts', 'Contacts'], ['about', 'More']];
+    const T = [['privacy', 'Privacy'], ['theme', 'Theme'], ['wall', 'Wallpaper'], ['icons', 'Icons'], ['contacts', 'Contacts'], ['about', 'More']];
     const keepScroll = $('.bd', panelEl) ? $('.bd', panelEl).scrollTop : 0;
     panelEl.innerHTML = `<div class="hd"><b>🛡 Privacy Custom Tweaks</b><span class="sp"></span><button class="x" data-act="close">✕</button></div>
 <div class="tabs">${T.map(([id, n]) => `<button class="${tab === id ? 'on' : ''}" data-act="tab" data-id="${id}">${n}</button>`).join('')}</div><div class="bd">${bodyHTML()}</div>`;
@@ -678,6 +733,14 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
   function onInput(e) {
     const el = e.target;
     if (el.dataset.edit) { edit[el.dataset.edit] = el.value; return; }
+    if (el.dataset.w) {
+      const o = wObj(true); if (!o) return;
+      const v = el.type === 'range' ? Number(el.value) : el.value;
+      o[el.dataset.w] = v;
+      if (o.mode === 'default') o.mode = 'color';
+      const lab = $(`[data-v="w.${el.dataset.w}"]`, root); if (lab) lab.textContent = v + (el.dataset.unit || '');
+      wDone(); return;
+    }
     const k = el.dataset.k; if (!k) return;
     if (el.type === 'checkbox') return; // handled on change
     const v = el.type === 'range' ? Number(el.value) : el.value;
@@ -691,6 +754,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     if (el.id === 'c-file') { if (el.files[0]) readImage(el.files[0], 'dp'); return; }
     if (el.id === 'c-wp') { if (el.files[0]) readImage(el.files[0], 'cwp'); return; }
     if (el.id === 'g-wp') { if (el.files[0]) readImage(el.files[0], 'gwp'); return; }
+    if (el.id === 'w-file') { if (el.files[0]) readImage(el.files[0], 'wall'); return; }
     if (el.id === 'imp') { if (el.files[0]) importFile(el.files[0]); return; }
     if (el.dataset.edit === 'priv') { edit.priv = el.value; return; }
     const k = el.dataset.k; if (!k) return;
@@ -708,6 +772,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
         const url = c.toDataURL('image/jpeg', kind === 'dp' ? 0.85 : 0.8);
         if (kind === 'dp') edit.dp = url;
         else if (kind === 'cwp') edit.wp = url;
+        else if (kind === 'wall') { const o = wObj(true); if (o) { o.image = url; o.mode = 'image'; wDone(); } }
         else { S.theme.wallpaper.image = url; S.theme.wallpaper.mode = 'image'; save(); refreshStyle(); }
         msg = ''; render();
       };
@@ -718,7 +783,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
   function saveContact() {
     const n = edit.name.trim();
     if (!n) { msg = 'Enter the chat name first.'; render(); return; }
-    const c = { alias: edit.alias.trim(), dp: edit.dp, priv: edit.priv, tagE: edit.tagE.trim(), tagC: edit.tagC, wp: edit.wp };
+    const c = { alias: edit.alias.trim(), dp: edit.dp, priv: edit.priv, tagE: edit.tagE.trim(), tagC: edit.tagC, wp: edit.wp, wpx: (S.contacts[n] || {}).wpx };
     if (!hasE(c)) delete S.contacts[n]; else S.contacts[n] = c;
     save(); applyContacts(); msg = 'Saved.'; render();
   }
@@ -733,7 +798,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
   }
   const lite = () => {
     const o = clone(S); delete o.enabled; delete o.lock;
-    Object.values(o.contacts).forEach(c => { delete c.dp; delete c.wp; });
+    Object.values(o.contacts).forEach(c => { delete c.dp; delete c.wp; if (c.wpx) c.wpx.image = ''; });
     o.theme.wallpaper.image = '';
     return o;
   };
@@ -755,6 +820,20 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     else if (a === 'preset') { S.theme.preset = id; S.theme.colors = clone(PRESETS[id].c); S.theme.on = true; changed('theme.on'); render(); }
     else if (a === 'pack') { S.icons.pack = id; changed('icons.pack'); render(); }
     else if (a === 'pickgwp') $('#g-wp', root).click();
+    else if (a === 'wtarget') { wTarget = id; render(); }
+    else if (a === 'wpick') { if (wTarget === 'chat' && !currentChatName()) return; $('#w-file', root).click(); }
+    else if (a === 'wpreset') {
+      const o = wObj(true); if (!o) return;
+      if (id === 'default') { o.mode = 'default'; o.dim = 0; }
+      else { const [, md, c1, c2, ang] = WALLS[+id]; o.mode = md; o.c1 = c1; o.c2 = c2; o.angle = ang; }
+      wDone(); render();
+    }
+    else if (a === 'wreset') {
+      if (wTarget === 'all') S.theme.wallpaper = WDEF();
+      else { const n = currentChatName(), c = S.contacts[n]; if (c) { delete c.wpx; delete c.wp; } }
+      wDone(); render();
+    }
+    else if (a === 'gotowall') { if (edit.name) { /* keep form */ } wTarget = 'chat'; tab = 'wall'; render(); }
     else if (a === 'current') { useCurrentChat(); render(); }
     else if (a === 'pickdp') $('#c-file', root).click();
     else if (a === 'rmdp') { edit.dp = ''; render(); }
