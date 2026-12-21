@@ -1,4 +1,4 @@
-# WA Web Privacy Custom Tweaks
+# WA Custom Cloak
 
 > Unofficial add-on for WhatsApp Web. Not affiliated with, endorsed by or sponsored by WhatsApp or Meta. "WhatsApp" is a trademark of its owner.
 

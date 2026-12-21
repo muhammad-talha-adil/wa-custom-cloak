@@ -1,4 +1,4 @@
-/* WA Web Privacy Custom Tweaks for WhatsApp Web  -  content script (original implementation)
+/* WA Custom Cloak for WhatsApp Web  -  content script (original implementation)
  * Features: privacy blur, theme editor, icon packs, local nicknames + profile pictures.
  * Everything is stored locally (chrome.storage.local). Nothing is sent anywhere.
  */
@@ -542,7 +542,7 @@ kbd{background:#ffffff18;border-radius:5px;padding:1px 6px;font-size:11px}
     host.id = 'wapx-host';
     host.style.cssText = 'all:initial;position:fixed;right:0;bottom:0;z-index:2147483000';
     root = host.attachShadow({ mode: 'open' });
-    root.innerHTML = `<style>${PANEL_CSS}</style><button class="fab" title="WA Web Privacy Custom Tweaks  (Alt+Shift+S)">${EYE}</button><div class="panel" hidden></div><div class="lock" hidden></div>`;
+    root.innerHTML = `<style>${PANEL_CSS}</style><button class="fab" title="WA Custom Cloak  (Alt+Shift+S)">${EYE}</button><div class="panel" hidden></div><div class="lock" hidden></div>`;
     fabEl = $('.fab', root); panelEl = $('.panel', root); lockEl = $('.lock', root);
     root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lk-pin') tryUnlock(); });
     fabEl.addEventListener('click', () => openPanel());
@@ -717,7 +717,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     if (!panelOpen) return;
     const T = [['privacy', 'Privacy'], ['theme', 'Theme'], ['wall', 'Wallpaper'], ['icons', 'Icons'], ['contacts', 'Contacts'], ['about', 'More']];
     const keepScroll = $('.bd', panelEl) ? $('.bd', panelEl).scrollTop : 0;
-    panelEl.innerHTML = `<div class="hd"><b>🛡 WA Web Privacy Custom Tweaks</b><span class="sp"></span><button class="x" data-act="close">✕</button></div>
+    panelEl.innerHTML = `<div class="hd"><b>🛡 WA Custom Cloak</b><span class="sp"></span><button class="x" data-act="close">✕</button></div>
 <div class="tabs">${T.map(([id, n]) => `<button class="${tab === id ? 'on' : ''}" data-act="tab" data-id="${id}">${n}</button>`).join('')}</div><div class="bd">${bodyHTML()}</div>`;
     $('.bd', panelEl).scrollTop = keepScroll;
   }
@@ -863,7 +863,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
       });
     }
     else if (a === 'reset') {
-      if (!confirm('Reset all WA Web Privacy Custom Tweaks settings, nicknames and pictures?')) return;
+      if (!confirm('Reset all WA Custom Cloak settings, nicknames and pictures?')) return;
       const en = S.enabled; S = clone(DEFAULTS); S.enabled = en; store.save(S); applyAll(); render();
     }
   }

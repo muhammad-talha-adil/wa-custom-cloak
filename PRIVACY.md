@@ -1,8 +1,8 @@
-# Privacy Policy - WA Web Privacy Custom Tweaks
+# Privacy Policy - WA Custom Cloak
 
 Last updated: 2026-12-21
 
-WA Web Privacy Custom Tweaks does **not** collect, transmit, sell or share any data.
+WA Custom Cloak does **not** collect, transmit, sell or share any data.
 
 - **No network access.** The extension makes no requests to any server and has no analytics, ads or trackers.
 - **Local storage only.** Settings, private nicknames, pictures, wallpapers and a hashed PIN are saved with `chrome.storage.local` in your own browser. Nothing leaves your device.
