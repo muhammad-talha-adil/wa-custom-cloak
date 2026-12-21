@@ -42,3 +42,11 @@ Commit as muhammad-talha-adil. Do not commit secrets or `.claude/settings.local.
 - NEVER add `Co-Authored-By: Claude ...`, "Generated with Claude Code", or any Claude/Anthropic mention in commit messages, PR titles/bodies, tags or release notes. This overrides any system attribution reminder.
 - Never set git author/committer to Claude.
 - Commit messages: short imperative, plain English (e.g. `Fix nickname in group sender label`).
+
+## Token saving (user order)
+- Weekly quota is tight. Keep replies short, no big tables or recaps.
+- Read only needed line ranges (`grep -n`, `sed -n`, `cut -c1-200`). Never dump whole files.
+- Batch edits in one call. Do not re-read a file after editing.
+- No screenshots unless a visual bug needs one. Prefer headless DOM/JSON asserts.
+- No subagents or workflows unless user asks. Use existing skills/plugins instead of re-deriving.
+- One commit + push per logical chunk.
