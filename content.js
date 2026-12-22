@@ -458,8 +458,8 @@
 
   const PANEL_CSS = `
 :host{all:initial}*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.fab{position:fixed;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,#a78bfa,#22d3ee);color:#1b0b40;cursor:pointer;display:grid;place-items:center;opacity:.55;box-shadow:0 4px 14px #0008;transition:.15s}
-.fab:hover{opacity:1;transform:scale(1.08)}.fab svg{width:22px;height:22px}
+.fab{position:fixed;right:0;top:42%;width:30px;height:44px;border-radius:22px 0 0 22px;border:0;background:linear-gradient(135deg,#a78bfa,#22d3ee);color:#1b0b40;cursor:pointer;display:grid;place-items:center;opacity:.55;box-shadow:0 4px 14px #0008;transition:.15s}
+.fab:hover{opacity:1;transform:translateX(-4px)}.fab svg{width:22px;height:22px}
 .panel{position:fixed;right:12px;bottom:66px;width:min(410px,calc(100vw - 24px));max-height:min(720px,calc(100vh - 84px));display:flex;flex-direction:column;background:#100e1f;color:#ecebf7;border:1px solid #ffffff1f;border-radius:18px;box-shadow:0 18px 50px #000c;font-size:13px;overflow:hidden}
 .panel[hidden]{display:none}
 .hd{flex:none;display:flex;align-items:center;gap:8px;padding:14px 16px;background:linear-gradient(135deg,#7c3aed33,#06b6d422);border-bottom:1px solid #ffffff14;font-size:14.5px}.sp{flex:1}
