@@ -101,6 +101,8 @@
     mute: '<path {F} d="M6 16v-5a6 6 0 0 1 9-5.2M18 11v5l2 2H4l2-2"/><path d="M10 21h4M3 3l18 18"/>'
   };
   const EMOJI = { chat: '💬', call: '📞', status: '🟢', channels: '📢', communities: '👥', filter: '🔽', more: '⋯', newchat: '✏️', search: '🔍', chevd: '▾', archive: '🗃️', lock: '🔒', attach: '📎', smiley: '😊', mic: '🎤', send: '🚀', back: '◀', close: '✖️', video: '🎥', settings: '⚙️', star: '⭐', plus: '➕', camera: '📷', doc: '📄', image: '🖼️', person: '👤', menu: '☰', pin: '📌', mute: '🔕' };
+  const EMOJI_FUNNY = { chat: '🤪', call: '☎️', status: '🌈', channels: '📣', communities: '🐵', filter: '🧲', more: '🍩', newchat: '🖍️', search: '🕵️', chevd: '🔻', archive: '📦', lock: '🙈', attach: '🍌', smiley: '🤡', mic: '🦜', send: '🚀', back: '🐙', close: '💥', video: '📺', settings: '🔧', star: '🌟', plus: '🍕', camera: '🐸', doc: '🧻', image: '🦄', person: '🐶', menu: '🍔', pin: '🧷', mute: '🤫' };
+  const EMOJI_ANIME = { chat: '💮', call: '📿', status: '🌸', channels: '🎌', communities: '🦊', filter: '🍥', more: '✨', newchat: '🖌️', search: '🔮', chevd: '🔻', archive: '🏮', lock: '⛩️', attach: '🎏', smiley: '😸', mic: '🎙️', send: '🗡️', back: '🌙', close: '❌', video: '🎬', settings: '⚔️', star: '💫', plus: '🍙', camera: '📸', doc: '📜', image: '🎴', person: '🥷', menu: '🍜', pin: '🎯', mute: '🔕' };
   const ALIAS = {
     chat: 'chat', chats: 'chat', call: 'call', calls: 'call', status: 'status', channels: 'channels', communities: 'communities',
     filter: 'filter', 'more-vert': 'more', more: 'more', 'new-chat': 'newchat', search: 'search', 'arrow-drop-down': 'chevd', 'expand-more': 'chevd',
@@ -115,7 +117,11 @@
     bold:  { name: 'Bold',     w: 2.7, f: 'fill="none"' },
     duo:   { name: 'Duotone',  w: 1.7, f: 'fill="currentColor" fill-opacity=".22"' },
     fill:  { name: 'Soft fill', w: 2,  f: 'fill="currentColor" fill-opacity=".55"' },
-    emoji: { name: 'Emoji',    emoji: true }
+    emoji: { name: 'Emoji',    emoji: true },
+    cartoon: { name: 'Cartoon', w: 3.4, f: 'fill="currentColor" fill-opacity=".3"', fx: 'filter:drop-shadow(1.6px 1.8px 0 rgba(0,0,0,.55))' },
+    neon:  { name: 'Dark neon', w: 1.9, f: 'fill="#22d3ee" fill-opacity=".12"', col: '#22d3ee', fx: 'filter:drop-shadow(0 0 2.5px #22d3ee) drop-shadow(0 0 6px #7c3aed)' },
+    funny: { name: 'Funny', emoji: true, map: 'EMOJI_FUNNY' },
+    anime: { name: 'Anime', emoji: true, map: 'EMOJI_ANIME' }
   };
   const iconKey = title => {
     let n = String(title).toLowerCase().replace(/^wds-/, '').replace(/^ic-/, '');
@@ -124,8 +130,8 @@
   };
   const iconMarkup = (pack, key, title) => {
     const p = PACKS[pack];
-    if (p.emoji) return `<title>${title}</title><text x="12" y="18" font-size="17" text-anchor="middle">${EMOJI[key]}</text>`;
-    return `<title>${title}</title><g fill="none" stroke="currentColor" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round">${ICONS[key].split('{F}').join(p.f)}</g>`;
+    if (p.emoji) return `<title>${title}</title><text x="12" y="18" font-size="17" text-anchor="middle">${((p.map === 'EMOJI_FUNNY' ? EMOJI_FUNNY : p.map === 'EMOJI_ANIME' ? EMOJI_ANIME : EMOJI)[key])}</text>`;
+    return `<title>${title}</title><g fill="none" stroke="${p.col || 'currentColor'}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round"${p.fx ? ` style="${p.fx}"` : ''}>${ICONS[key].split('{F}').join(p.f)}</g>`;
   };
   const origIcon = new WeakMap();
   function applyIcon(svg) {
