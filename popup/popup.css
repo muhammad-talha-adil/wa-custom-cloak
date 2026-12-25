@@ -31,7 +31,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
 
 .panic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;margin-bottom:8px;padding:12px 10px;border-radius:12px;border:0;background:#e11d1d;color:#fff;cursor:pointer;text-align:center;box-shadow:0 6px 18px rgba(225,29,29,.5);transition:.16s}
 .panic b{font-size:19px;font-weight:900;letter-spacing:.12em;font-family:Impact,"Arial Black","Segoe UI",system-ui,sans-serif;line-height:1}
-.panic kbd{font-size:10px;color:#ffd5d5;background:none;padding:0;font-family:inherit;letter-spacing:.06em}
+.panic kbd{font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.28);padding:3px 10px;border-radius:6px;font-family:inherit;letter-spacing:.06em}
 .panic:hover{background:#f01f1f;transform:translateY(-1px)}
 .panic.live{background:#7f0f0f;box-shadow:0 0 0 2px #fff,0 0 22px rgba(255,40,40,.9);animation:pl 1.2s ease-in-out infinite}
 .panic.live kbd::after{content:' · ON, press again to turn off'}
