@@ -452,6 +452,7 @@
   /* ---------------------------------------------------------------- UI (shadow DOM panel) */
   let host = null, root = null, fabEl = null, panelEl = null, lockEl = null, panelOpen = false, tab = 'privacy', msg = '';
   let locked = false, lastAct = Date.now();
+  function wPick(o, cat, i) { const x = WITEMS[cat] && WITEMS[cat][i]; if (!x) return; o.mode = cat; if (cat === 'color') o.c1 = x[1]; else if (cat === 'gradient') { o.c1 = x[1]; o.c2 = x[2]; o.angle = x[3]; } else { o.pat = x[1]; o.c1 = x[2]; o.c2 = x[3]; } }
   let wTarget = 'all', wSeen = '';
   function wObj(create) {
     if (wTarget === 'all') return S.theme.wallpaper;
@@ -531,6 +532,7 @@ kbd{background:#ffffff18;border-radius:5px;padding:1px 6px;font-size:11px}
 .seg button.on{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-weight:600}
 .wprev{position:relative;height:96px;border-radius:14px;margin-top:12px;border:1px solid #ffffff1f;overflow:hidden;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:11.5px;text-shadow:0 1px 4px #000b}
 .wprev i{position:absolute;inset:0}.wprev span{position:relative;z-index:1}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .wsw{height:62px;border-radius:12px;border:2px solid transparent;cursor:pointer;color:#fff;font-size:11px;text-shadow:0 1px 3px #000c;display:flex;align-items:flex-end;padding:7px;text-align:left;background:#2a2840;transition:.15s}
 .wsw:hover{transform:translateY(-1px)}.wsw.on{border-color:#fff;box-shadow:0 0 0 2px #a78bfa}
 .wsw.def{background:repeating-linear-gradient(45deg,#2a2840,#2a2840 8px,#322f4d 8px,#322f4d 16px)}
@@ -670,11 +672,14 @@ ${sw('theme.hideDoodle', 'Hide chat wallpaper image')}
       else if (m === 'gradient') cur = items.findIndex(x => x[1] === w.c1 && x[2] === w.c2);
       else if (m === 'pattern') cur = items.findIndex(x => x[1] === w.pat && x[2] === w.c1 && x[3] === w.c2);
       const catSel = `<select id="w-cat">${WCATS.map(([k, n]) => `<option value="${k}" ${k === m ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
-      const itemSel = items.length ? `<select id="w-sel" style="margin-top:8px">${cur < 0 ? '<option value="-1" selected>Custom</option>' : ''}${items.map((x, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${x[0]}</option>`).join('')}</select>` : '';
+      const itemSel = items.length ? `<div class="wgrid" style="margin-top:10px">${items.map((x, i) => {
+        const bg = m === 'color' ? x[1] : m === 'gradient' ? `linear-gradient(${x[3]}deg,${x[1]},${x[2]})` : PATS[x[1]](x[2], x[3]);
+        return `<button class="wsw ${i === cur ? 'on' : ''}" data-act="wpreset" data-id="${i}" style='background:${bg}'><span>${x[0]}</span></button>`;
+      }).join('')}</div>` : '';
       return `<div class="seg"><button class="${wTarget === 'all' ? 'on' : ''}" data-act="wtarget" data-id="all">All chats</button><button class="${wTarget === 'chat' ? 'on' : ''}" data-act="wtarget" data-id="chat">This chat${cn ? ': ' + esc(cn.length > 16 ? cn.slice(0, 15) + '…' : cn) : ''}</button></div>
 ${nochat ? '<div class="note">Open a chat in WhatsApp first, then its own wallpaper can be set here.</div>' : `
 <div class="wprev" style='background:${m === 'default' ? '#222' : wBg(w)}'><span>${m === 'default' ? 'Original look' : 'Preview'}</span><i style="background:rgba(0,0,0,${(w.dim || 0) / 100})"></i></div>
-<h4>Type</h4>${catSel}${itemSel}
+<h4>Pick a look</h4>${catSel}${itemSel}
 ${m !== 'default' ? `<h4>Fine tune</h4>
 ${m === 'color' || m === 'gradient' || m === 'pattern' ? `<label class="row"><span>${m === 'color' ? 'Color' : m === 'gradient' ? 'Color 1' : 'Base color'}</span><input type="color" data-w="c1" value="${w.c1}"></label>` : ''}
 ${m === 'pattern' ? `<label class="row"><span>Pattern color</span><input type="color" data-w="c2" value="${w.c2}"></label>` : ''}
@@ -757,7 +762,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     }
     if (el.id === 'w-cat' || el.id === 'w-sel') {
       const o = wObj(true); if (!o) return;
-      const pick = (cat, i) => { const x = WITEMS[cat][i]; if (!x) return; o.mode = cat; if (cat === 'color') o.c1 = x[1]; else if (cat === 'gradient') { o.c1 = x[1]; o.c2 = x[2]; o.angle = x[3]; } else { o.pat = x[1]; o.c1 = x[2]; o.c2 = x[3]; } };
+      const pick = (cat, i) => wPick(o, cat, i);
       if (el.id === 'w-sel') { if (+el.value < 0) return; pick(o.mode, +el.value); }
       else if (el.value === 'default') { o.mode = 'default'; o.dim = 0; }
       else if (el.value === 'image') { if (o.image) o.mode = 'image'; else { render(); $('#w-file', root).click(); return; } }
@@ -845,6 +850,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     else if (a === 'pickgwp') $('#g-wp', root).click();
     else if (a === 'wtarget') { wTarget = id; render(); }
     else if (a === 'wpick') { if (wTarget === 'chat' && !currentChatName()) return; $('#w-file', root).click(); }
+    else if (a === 'wpreset') { const o = wObj(true); if (!o) return; wPick(o, o.mode, +id); wDone(); render(); }
     else if (a === 'wreset') {
       if (wTarget === 'all') S.theme.wallpaper = WDEF();
       else { const n = currentChatName(), c = S.contacts[n]; if (c) { delete c.wpx; delete c.wp; } }
