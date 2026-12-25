@@ -11,7 +11,7 @@ Features: blur chats, PIN lock, theme/wallpaper, icon packs, local nicknames + D
 No network. All data in `chrome.storage.local`. Keep it that way.
 
 ## Files
-- `manifest.json` - MV3 manifest, perms: storage, unlimitedStorage, activeTab
+- `manifest.json` - MV3 manifest, perms: storage, scripting
 - `content.js` - all logic (blur, theme, icons, contacts, panel, lock). Single IIFE, no build step
 - `popup/` - toolbar popup (on/off, open panel, panic blur). Talks to content.js via `chrome.tabs.sendMessage`
 - `WHATSAPP_DOM.md` - map of WhatsApp Web DOM / selectors / CSS vars. Read before touching selectors

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WA Custom Cloak",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Unofficial WhatsApp Web privacy tool: panic blur, PIN lock, custom chat wallpaper, themes, icons & private nicknames. No tracking.",
   "permissions": [
     "storage",
