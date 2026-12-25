@@ -460,7 +460,7 @@
 :host{all:initial}*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .fab{position:fixed;right:0;top:42%;width:30px;height:44px;border-radius:22px 0 0 22px;border:0;background:linear-gradient(135deg,#a78bfa,#22d3ee);color:#1b0b40;cursor:pointer;display:grid;place-items:center;opacity:.55;box-shadow:0 4px 14px #0008;transition:.15s}
 .fab:hover{opacity:1;transform:translateX(-4px)}.fab svg{width:22px;height:22px}
-.panel{position:fixed;right:12px;bottom:66px;width:min(410px,calc(100vw - 24px));max-height:min(720px,calc(100vh - 84px));display:flex;flex-direction:column;background:#100e1f;color:#ecebf7;border:1px solid #ffffff1f;border-radius:18px;box-shadow:0 18px 50px #000c;font-size:13px;overflow:hidden}
+.panel{position:fixed;right:42px;bottom:14px;width:min(410px,calc(100vw - 56px));max-height:min(720px,calc(100vh - 28px));display:flex;flex-direction:column;background:#100e1f;color:#ecebf7;border:1px solid #ffffff1f;border-radius:18px;box-shadow:0 18px 50px #000c;font-size:13px;overflow:hidden}
 .panel[hidden]{display:none}
 .hd{flex:none;display:flex;align-items:center;gap:8px;padding:14px 16px;background:linear-gradient(135deg,#7c3aed33,#06b6d422);border-bottom:1px solid #ffffff14;font-size:14.5px}.sp{flex:1}
 .x{width:28px;height:28px;border-radius:8px;background:#ffffff10;border:0;color:#bbb;font-size:13px;cursor:pointer}.x:hover{background:#ffffff22;color:#fff}
@@ -531,7 +531,7 @@ kbd{background:#ffffff18;border-radius:5px;padding:1px 6px;font-size:11px}
 .lkm{color:#fda4af;font-size:12px;min-height:16px}
 .sm{width:auto!important;display:inline-block}
 .lk input,.bd input[type=password]{width:100%;height:40px;background:#0b0a16;border:1px solid #ffffff22;color:#fff;border-radius:10px;padding:0 12px;font-size:14px;outline:none;text-align:center}
-@media (max-width:480px){.panel{right:8px;left:8px;width:auto;bottom:62px;max-height:calc(100vh - 78px)}.packs,.chips{grid-template-columns:1fr}}
+@media (max-width:480px){.panel{right:8px;left:8px;width:auto;bottom:8px;max-height:calc(100vh - 16px)}.packs,.chips{grid-template-columns:1fr}}
 @media (max-height:560px){.panel{bottom:8px;max-height:calc(100vh - 16px)}}
 `;
   const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8 12s1.6-2.5 4-2.5S16 12 16 12s-1.6 2.5-4 2.5S8 12 8 12z"/></svg>';
