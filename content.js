@@ -498,6 +498,7 @@ input.tg::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:
 input.tg:checked{background:linear-gradient(135deg,#a78bfa,#22d3ee)}input.tg:checked::after{left:19px}
 input[type=range]{width:100%;accent-color:#a78bfa}
 input[type=color]{width:46px;height:38px;border:1px solid #ffffff22;border-radius:10px;padding:3px;background:#0b0a16;cursor:pointer;flex:none}
+.row:has(>input[type=color]){flex-direction:row-reverse;justify-content:flex-end}
 input[type=text],select{width:100%;height:38px;background:#0b0a16;border:1px solid #ffffff22;color:#fff;border-radius:10px;padding:0 12px;font-size:13px;outline:none;transition:.15s}
 input[type=text]:focus,select:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa25}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;background:#ffffff12;border:1px solid #ffffff10;color:#fff;border-radius:10px;padding:0 14px;cursor:pointer;font-size:12.5px;white-space:nowrap;transition:.15s}.btn:hover{background:#ffffff22}
