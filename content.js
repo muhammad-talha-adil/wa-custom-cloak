@@ -524,6 +524,10 @@ kbd{background:#ffffff18;border-radius:5px;padding:1px 6px;font-size:11px}
 .gt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#a78bfa;font-weight:700;margin:0 0 10px}
 .grp .lbl:not(:first-of-type){margin-top:12px}
 .inl{display:flex;gap:8px;align-items:center}.inl>input[type=text]{flex:1;min-width:0}.inl .fl{flex:1}
+.cropm{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,6,20,.78);z-index:4}
+.cropb{width:min(290px,calc(100vw - 32px));background:#100e1f;border:1px solid #ffffff22;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:center;color:#eee;box-shadow:0 18px 50px #000c}
+.cropb canvas{width:240px;height:240px;max-width:100%;border-radius:12px;background:#000;touch-action:none;cursor:grab}
+.cropb input[type=range]{width:100%}.cropb .btns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
 .dp{display:flex;align-items:center;gap:14px;margin:0}
 .dp img,.dp .ph{width:60px;height:60px;border-radius:50%;object-fit:cover;background:#2a2840;display:grid;place-items:center;color:#7f7c9c;font-size:11px;flex:none}
 .dp.wp img,.dp.wp .ph{border-radius:12px;width:60px;height:60px}
@@ -832,14 +836,41 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     if (el.type === 'checkbox') { set(k, el.checked); changed(k); }
     else if (el.tagName === 'SELECT') { set(k, el.value); changed(k); if (k === 'theme.wallpaper.mode') render(); }
   }
+  function openCrop(img) {
+    const V = 240, mn = Math.min(img.width, img.height);
+    let z = 1, x = 0, y = 0;
+    const m = document.createElement('div'); m.className = 'cropm';
+    m.innerHTML = `<div class="cropb"><div class="gt">Adjust picture</div><canvas width="${V}" height="${V}"></canvas><input type="range" min="1" max="4" step="0.01" value="1" title="Zoom"><div class="note">Drag the picture to move it. Use the slider to zoom.</div><div class="btns"><button class="btn pri" data-c="ok">Use picture</button><button class="btn" data-c="no">Cancel</button></div></div>`;
+    root.appendChild(m);
+    const cv = $('canvas', m), cx = cv.getContext('2d');
+    const clamp = () => { const mx = (img.width * (V / mn) * z - V) / 2, my = (img.height * (V / mn) * z - V) / 2; x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); };
+    const paint = (ctx, S) => { const k = S / V, w = img.width * (V / mn) * z * k, h = img.height * (V / mn) * z * k; ctx.drawImage(img, S / 2 - w / 2 + x * k, S / 2 - h / 2 + y * k, w, h); };
+    const draw = () => {
+      clamp(); cx.clearRect(0, 0, V, V); paint(cx, V);
+      cx.save(); cx.fillStyle = 'rgba(0,0,0,.6)'; cx.beginPath(); cx.rect(0, 0, V, V); cx.arc(V / 2, V / 2, V / 2 - 2, 0, Math.PI * 2); cx.fill('evenodd'); cx.restore();
+      cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.arc(V / 2, V / 2, V / 2 - 2, 0, Math.PI * 2); cx.stroke();
+    };
+    let drag = null;
+    cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!drag) return; x += e.clientX - drag[0]; y += e.clientY - drag[1]; drag = [e.clientX, e.clientY]; draw(); });
+    cv.addEventListener('pointerup', () => { drag = null; });
+    cv.addEventListener('wheel', e => { e.preventDefault(); z = Math.max(1, Math.min(4, z - e.deltaY / 500)); $('input', m).value = z; draw(); }, { passive: false });
+    $('input', m).addEventListener('input', e => { z = Number(e.target.value); draw(); });
+    m.addEventListener('click', e => {
+      const c = e.target.dataset && e.target.dataset.c; if (!c) return;
+      if (c === 'ok') { const o = document.createElement('canvas'); o.width = o.height = 192; paint(o.getContext('2d'), 192); edit.dp = o.toDataURL('image/jpeg', 0.85); msg = ''; }
+      m.remove(); render();
+    });
+    draw();
+  }
   function readImage(file, kind) {
     const fr = new FileReader();
     fr.onload = () => {
       const img = new Image();
       img.onload = () => {
+        if (kind === 'dp') { openCrop(img); return; }
         const c = document.createElement('canvas'), x = c.getContext('2d');
-        if (kind === 'dp') { const s = Math.min(img.width, img.height); c.width = c.height = 192; x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 192, 192); }
-        else { const k = Math.min(1, 1280 / Math.max(img.width, img.height)); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); x.drawImage(img, 0, 0, c.width, c.height); }
+        { const k = Math.min(1, 1280 / Math.max(img.width, img.height)); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); x.drawImage(img, 0, 0, c.width, c.height); }
         const url = c.toDataURL('image/jpeg', kind === 'dp' ? 0.85 : 0.8);
         if (kind === 'dp') edit.dp = url;
         else if (kind === 'cwp') edit.wp = url;
