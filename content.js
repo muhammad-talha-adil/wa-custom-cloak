@@ -98,11 +98,25 @@
     person: '<circle {F} cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     pin: '<path {F} d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/>',
+    key: '<circle {F} cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+    bell: '<path {F} d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 21h4"/>',
+    keyboard: '<rect {F} x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+    help: '<circle {F} cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
+    logout: '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/>',
+    bot: '<rect {F} x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01"/>',
+    info: '<circle {F} cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+    shield: '<path {F} d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/>',
+    trash: '<path {F} d="M5 7h14l-1 13H6L5 7z"/><path d="M3 7h18M9 7V4h6v3"/>',
     mute: '<path {F} d="M6 16v-5a6 6 0 0 1 9-5.2M18 11v5l2 2H4l2-2"/><path d="M10 21h4M3 3l18 18"/>'
   };
   const EMOJI = { chat: '💬', call: '📞', status: '🟢', channels: '📢', communities: '👥', filter: '🔽', more: '⋯', newchat: '✏️', search: '🔍', chevd: '▾', archive: '🗃️', lock: '🔒', attach: '📎', smiley: '😊', mic: '🎤', send: '🚀', back: '◀', close: '✖️', video: '🎥', settings: '⚙️', star: '⭐', plus: '➕', camera: '📷', doc: '📄', image: '🖼️', person: '👤', menu: '☰', pin: '📌', mute: '🔕' };
   const EMOJI_FUNNY = { chat: '🤪', call: '☎️', status: '🌈', channels: '📣', communities: '🐵', filter: '🧲', more: '🍩', newchat: '🖍️', search: '🕵️', chevd: '🔻', archive: '📦', lock: '🙈', attach: '🍌', smiley: '🤡', mic: '🦜', send: '🚀', back: '🐙', close: '💥', video: '📺', settings: '🔧', star: '🌟', plus: '🍕', camera: '🐸', doc: '🧻', image: '🦄', person: '🐶', menu: '🍔', pin: '🧷', mute: '🤫' };
   const EMOJI_ANIME = { chat: '💮', call: '📿', status: '🌸', channels: '🎌', communities: '🦊', filter: '🍥', more: '✨', newchat: '🖌️', search: '🔮', chevd: '🔻', archive: '🏮', lock: '⛩️', attach: '🎏', smiley: '😸', mic: '🎙️', send: '🗡️', back: '🌙', close: '❌', video: '🎬', settings: '⚔️', star: '💫', plus: '🍙', camera: '📸', doc: '📜', image: '🎴', person: '🥷', menu: '🍜', pin: '🎯', mute: '🔕' };
+  const EXTRA_EMOJI = { key: '🔑', bell: '🔔', keyboard: '⌨️', help: '❓', logout: '🚪', bot: '🤖', info: 'ℹ️', shield: '🛡️', trash: '🗑️' };
+  const EXTRA_FUNNY = { key: '🗝️', bell: '🐝', keyboard: '🎹', help: '🤷', logout: '🏃', bot: '👽', info: '🧐', shield: '🥦', trash: '💩' };
+  const EXTRA_ANIME = { key: '🗝️', bell: '🎐', keyboard: '🎮', help: '🙋', logout: '🌀', bot: '🐲', info: '📖', shield: '🪭', trash: '🔥' };
+  Object.assign(EMOJI, EXTRA_EMOJI); Object.assign(EMOJI_FUNNY, EXTRA_FUNNY); Object.assign(EMOJI_ANIME, EXTRA_ANIME);
+  const FUZZY = [[/key|passkey/, 'key'], [/notif|bell|ring|alert/, 'bell'], [/keyboard|shortcut/, 'keyboard'], [/help|question|support/, 'help'], [/logout|log-out|exit|sign-out/, 'logout'], [/bot|agent|robot|smart-toy|ai$/, 'bot'], [/info/, 'info'], [/privacy|shield|security|encrypt/, 'shield'], [/delete|trash|bin$/, 'trash'], [/profile|account|person|user|avatar/, 'person'], [/wallpaper|theme|palette|image|photo/, 'image'], [/block|lock/, 'lock'], [/chat|message|bubble/, 'chat'], [/call|phone/, 'call'], [/video/, 'video'], [/star|favou?rite/, 'star'], [/archive/, 'archive'], [/mute|silent/, 'mute'], [/search/, 'search'], [/camera/, 'camera'], [/setting|gear|tune/, 'settings'], [/group|communit|people/, 'communities']];
   const ALIAS = {
     chat: 'chat', chats: 'chat', call: 'call', calls: 'call', status: 'status', channels: 'channels', communities: 'communities',
     filter: 'filter', 'more-vert': 'more', more: 'more', 'new-chat': 'newchat', search: 'search', 'arrow-drop-down': 'chevd', 'expand-more': 'chevd',
@@ -126,7 +140,9 @@
   const iconKey = title => {
     let n = String(title).toLowerCase().replace(/^wds-/, '').replace(/^ic-/, '');
     for (let i = 0; i < 2; i++) n = n.replace(/-(filled|outline|refreshed|v2|rtl|ltr|btn|medium|small)$/, '');
-    return ALIAS[n];
+    if (ALIAS[n]) return ALIAS[n];
+    const f = FUZZY.find(([re]) => re.test(n));
+    return f ? f[1] : undefined;
   };
   const iconMarkup = (pack, key, title) => {
     const p = PACKS[pack];
