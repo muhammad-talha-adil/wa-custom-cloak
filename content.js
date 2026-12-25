@@ -736,6 +736,42 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div class="msg">${esc(msg)}</div>`;
   }
+  const TIPS = {
+    export: 'Save all your settings to a file on this computer (backup).',
+    pickimp: 'Load settings from a backup file you exported before.',
+    syncpush: 'Copy your settings to Chrome sync, so they follow your Google account to other computers. Big pictures may not fit.',
+    syncpull: 'Get the settings saved in Chrome sync and apply them here. Replaces current settings.',
+    reset: 'Delete everything (settings, nicknames, pictures, PIN) and start fresh. Cannot be undone.',
+    setpin: 'Choose a PIN. It is needed to unlock WhatsApp Web after locking.',
+    lockNow: 'Cover WhatsApp Web right now with the PIN screen. Shortcut: Alt+L.',
+    rmpin: 'Delete the PIN and turn the lock off.',
+    panic: 'Instantly blur everything on screen. Press again to turn off. Shortcut: Alt+Shift+H.',
+    close: 'Close this panel.',
+    wpick: 'Choose a picture from your computer to use as the chat background.',
+    wreset: 'Remove this wallpaper and go back to the original WhatsApp background.',
+    wtarget: 'Choose where the wallpaper applies: every chat, or only the open chat.',
+    gotowall: 'Open the Wallpaper tab to set a background for this chat only.',
+    pickdp: 'Choose a profile picture to show for this contact (only you see it).',
+    rmdp: 'Remove the custom profile picture for this contact.',
+    current: 'Fill the name box with the chat that is open in WhatsApp now.',
+    savec: 'Save the nickname, picture, privacy and tag for this contact.',
+    clearc: 'Empty the form without saving.',
+    clearTagC: 'Turn off the colored bar for this contact.',
+    edit: 'Load this contact into the form to change it.',
+    del: 'Delete this contact\'s custom settings.',
+    pack: 'Replace WhatsApp icons with this icon style.',
+    preset: 'Apply this color preset.',
+    unlock: 'Unlock WhatsApp Web with your PIN.'
+  };
+  const TAB_TIPS = { privacy: 'Blur chats, panic blur, PIN lock', theme: 'Colors, fonts and corner shape', wall: 'Chat background: colors, gradients, patterns, pictures', icons: 'Change the look of WhatsApp icons', contacts: 'Local nicknames, pictures, tags and wallpapers per chat', about: 'Backup, sync, reset and info' };
+  function addTips() {
+    panelEl.querySelectorAll('[data-act]').forEach(b => {
+      if (b.title) return;
+      const a = b.dataset.act, t = a === 'tab' ? TAB_TIPS[b.dataset.id] : TIPS[a];
+      if (t) b.title = t;
+    });
+    panelEl.querySelectorAll('label.row').forEach(l => { if (!l.title) { const t = l.textContent.replace(/\s+/g, ' ').trim(); if (t) l.title = t; } });
+  }
   function render() {
     if (!panelEl) return;
     panelEl.hidden = !panelOpen;
@@ -745,6 +781,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     panelEl.innerHTML = `<div class="hd"><b>🛡 WA Custom Cloak</b><span class="sp"></span><button class="x" data-act="close">✕</button></div>
 <div class="tabs">${T.map(([id, n]) => `<button class="${tab === id ? 'on' : ''}" data-act="tab" data-id="${id}">${n}</button>`).join('')}</div><div class="bd">${bodyHTML()}</div>`;
     $('.bd', panelEl).scrollTop = keepScroll;
+    addTips();
   }
 
   /* --- event handlers */
