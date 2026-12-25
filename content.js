@@ -249,13 +249,26 @@
 
   /* ---------------------------------------------------------------- wallpaper helpers */
   const WDEF = () => ({ mode: 'default', c1: '#1f2937', c2: '#7c3aed', angle: 160, image: '', dim: 0 });
-  const WALLS = [
-    ['Midnight', 'gradient', '#0f172a', '#312e81', 160], ['Aurora', 'gradient', '#134e5e', '#71b280', 150], ['Sunset', 'gradient', '#f12711', '#f5af19', 135],
-    ['Ocean', 'gradient', '#0575e6', '#021b79', 160], ['Berry', 'gradient', '#8e2de2', '#4a00e0', 150], ['Forest', 'gradient', '#0b3d2e', '#1f7a4d', 160],
-    ['Mint', 'gradient', '#d4fc79', '#96e6a1', 150], ['Peach', 'gradient', '#ffecd2', '#fcb69f', 150], ['Lavender', 'gradient', '#e0c3fc', '#8ec5fc', 150],
-    ['Slate', 'color', '#1e293b', '#1e293b', 0], ['Black', 'color', '#000000', '#000000', 0], ['Cream', 'color', '#f5efe6', '#f5efe6', 0]
-  ];
-  const wBg = w => w.mode === 'color' ? w.c1 : w.mode === 'gradient' ? `linear-gradient(${w.angle}deg,${w.c1},${w.c2})` : (w.image ? `url("${w.image}") center/cover no-repeat` : w.c1);
+  const WITEMS = {
+    color: [['Black', '#000000'], ['Charcoal', '#111827'], ['Slate', '#1e293b'], ['Navy', '#0b1d3a'], ['Indigo', '#312e81'], ['Plum', '#3b0a45'], ['Maroon', '#5b0f1b'], ['Forest', '#0f3d2e'], ['Olive', '#3f4a1f'], ['Teal', '#0f766e'], ['Ocean', '#0369a1'], ['Rose', '#be123c'], ['Orange', '#ea580c'], ['Gold', '#ca8a04'], ['Mint', '#bbf7d0'], ['Sky', '#bae6fd'], ['Lavender', '#ddd6fe'], ['Pink', '#fbcfe8'], ['Peach', '#fed7aa'], ['Sand', '#e7dcc8'], ['Cream', '#f5efe6'], ['Light gray', '#e5e7eb'], ['White', '#ffffff']],
+    gradient: [['Midnight', '#0f172a', '#312e81', 160], ['Aurora', '#134e5e', '#71b280', 150], ['Sunset', '#f12711', '#f5af19', 135], ['Ocean', '#0575e6', '#021b79', 160], ['Berry', '#8e2de2', '#4a00e0', 150], ['Forest', '#0b3d2e', '#1f7a4d', 160], ['Mint', '#d4fc79', '#96e6a1', 150], ['Peach', '#ffecd2', '#fcb69f', 150], ['Lavender', '#e0c3fc', '#8ec5fc', 150], ['Dusk', '#2c3e50', '#fd746c', 160], ['Neon', '#12c2e9', '#c471ed', 135], ['Lagoon', '#43cea2', '#185a9d', 150], ['Fire', '#f83600', '#f9d423', 150], ['Royal', '#141e30', '#243b55', 160], ['Steel', '#232526', '#414345', 160], ['Grape', '#41295a', '#2f0743', 150], ['Candy', '#d53369', '#cbad6d', 135], ['Emerald', '#348f50', '#56b4d3', 150], ['Cherry', '#eb3349', '#f45c43', 135], ['Sky', '#2980b9', '#6dd5fa', 160], ['Twilight', '#0f2027', '#2c5364', 160], ['Blush', '#ee9ca7', '#ffdde1', 150], ['Sunrise', '#ff512f', '#dd2476', 135], ['Ice', '#e0eafc', '#cfdef3', 160]],
+    pattern: [['Dots dark', 'dots', '#16142b', '#3b3667'], ['Dots light', 'dots', '#f1ede4', '#d3cbb8'], ['Big dots', 'bigdots', '#10231c', '#25503f'], ['Grid dark', 'grid', '#0f172a', '#1e2d4d'], ['Grid light', 'grid', '#f4f6fb', '#d6dcec'], ['Stripes', 'stripes', '#1b1a33', '#25234a'], ['Stripes warm', 'stripes', '#2b1a14', '#3d2519'], ['Vertical lines', 'vlines', '#0d1f24', '#15343c'], ['Checker', 'checker', '#17152b', '#201d3d'], ['Checker light', 'checker', '#efe9dc', '#e2d9c6'], ['Zigzag', 'zigzag', '#1a1330', '#2a1f4d'], ['Waves', 'waves', '#0b2540', '#1c4a75'], ['Rings', 'rings', '#1c1126', '#3a2150'], ['Diamonds', 'diamonds', '#10202a', '#1a3846'], ['Spotlight', 'spot', '#0a0914', '#4338ca'], ['Glow green', 'spot', '#04130c', '#16a34a']]
+  };
+  const PATS = {
+    dots: (a, b) => `radial-gradient(${b} 1.5px,transparent 1.6px) 0 0/18px 18px,${a}`,
+    bigdots: (a, b) => `radial-gradient(${b} 4px,transparent 4.5px) 0 0/34px 34px,${a}`,
+    grid: (a, b) => `linear-gradient(${b} 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,${b} 1px,transparent 1px) 0 0/26px 26px,${a}`,
+    stripes: (a, b) => `repeating-linear-gradient(45deg,${a},${a} 12px,${b} 12px,${b} 24px)`,
+    vlines: (a, b) => `repeating-linear-gradient(90deg,${a},${a} 14px,${b} 14px,${b} 16px)`,
+    checker: (a, b) => `conic-gradient(${b} 25%,${a} 0 50%,${b} 0 75%,${a} 0) 0 0/44px 44px`,
+    zigzag: (a, b) => `linear-gradient(135deg,${b} 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(225deg,${b} 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(315deg,${b} 25%,transparent 25%) 0 0/40px 40px,linear-gradient(45deg,${b} 25%,transparent 25%) 0 0/40px 40px,${a}`,
+    waves: (a, b) => `radial-gradient(circle at 50% 0,transparent 55%,${b} 56% 62%,transparent 63%) 0 0/40px 20px,${a}`,
+    rings: (a, b) => `radial-gradient(circle,transparent 8px,${b} 9px 10px,transparent 11px) 0 0/32px 32px,${a}`,
+    diamonds: (a, b) => `linear-gradient(45deg,${b} 25%,transparent 25% 75%,${b} 75%) 0 0/34px 34px,linear-gradient(45deg,${b} 25%,transparent 25% 75%,${b} 75%) 17px 17px/34px 34px,${a}`,
+    spot: (a, b) => `radial-gradient(circle at 30% 20%,${b},${a} 70%)`
+  };
+  const WCATS = [['default', 'Original (no change)'], ['color', 'Plain colors'], ['gradient', 'Gradients'], ['pattern', 'Patterns'], ['image', 'My picture']];
+  const wBg = w => w.mode === 'color' ? w.c1 : w.mode === 'gradient' ? `linear-gradient(${w.angle}deg,${w.c1},${w.c2})` : w.mode === 'pattern' && PATS[w.pat] ? PATS[w.pat](w.c1, w.c2) : (w.image ? `url('${w.image}') center/cover no-repeat` : w.c1);
   const wallOf = c => (c && c.wpx && c.wpx.mode && c.wpx.mode !== 'default') ? c.wpx : (c && c.wp ? { mode: 'image', image: c.wp, dim: 25 } : null);
 
   /* ---------------------------------------------------------------- contacts: nickname + DP */
@@ -518,7 +531,6 @@ kbd{background:#ffffff18;border-radius:5px;padding:1px 6px;font-size:11px}
 .seg button.on{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;font-weight:600}
 .wprev{position:relative;height:96px;border-radius:14px;margin-top:12px;border:1px solid #ffffff1f;overflow:hidden;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:11.5px;text-shadow:0 1px 4px #000b}
 .wprev i{position:absolute;inset:0}.wprev span{position:relative;z-index:1}
-.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .wsw{height:62px;border-radius:12px;border:2px solid transparent;cursor:pointer;color:#fff;font-size:11px;text-shadow:0 1px 3px #000c;display:flex;align-items:flex-end;padding:7px;text-align:left;background:#2a2840;transition:.15s}
 .wsw:hover{transform:translateY(-1px)}.wsw.on{border-color:#fff;box-shadow:0 0 0 2px #a78bfa}
 .wsw.def{background:repeating-linear-gradient(45deg,#2a2840,#2a2840 8px,#322f4d 8px,#322f4d 16px)}
@@ -652,18 +664,20 @@ ${sw('theme.hideDoodle', 'Hide chat wallpaper image')}
       const cn = currentChatName(); wSeen = cn;
       const w = { ...WDEF(), ...(wObj(false) || {}) }, m = w.mode;
       const nochat = wTarget === 'chat' && !cn;
-      const cards = WALLS.map(([n, md, c1, c2, ang], i) => {
-        const on = m === md && w.c1 === c1 && (md === 'color' || w.c2 === c2);
-        const bg = md === 'color' ? c1 : `linear-gradient(${ang}deg,${c1},${c2})`;
-        return `<button class="wsw ${on ? 'on' : ''}" data-act="wpreset" data-id="${i}" style="background:${bg}"><span>${n}</span></button>`;
-      }).join('');
+      const items = WITEMS[m] || [];
+      let cur = -1;
+      if (m === 'color') cur = items.findIndex(x => x[1] === w.c1);
+      else if (m === 'gradient') cur = items.findIndex(x => x[1] === w.c1 && x[2] === w.c2);
+      else if (m === 'pattern') cur = items.findIndex(x => x[1] === w.pat && x[2] === w.c1 && x[3] === w.c2);
+      const catSel = `<select id="w-cat">${WCATS.map(([k, n]) => `<option value="${k}" ${k === m ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+      const itemSel = items.length ? `<select id="w-sel" style="margin-top:8px">${cur < 0 ? '<option value="-1" selected>Custom</option>' : ''}${items.map((x, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${x[0]}</option>`).join('')}</select>` : '';
       return `<div class="seg"><button class="${wTarget === 'all' ? 'on' : ''}" data-act="wtarget" data-id="all">All chats</button><button class="${wTarget === 'chat' ? 'on' : ''}" data-act="wtarget" data-id="chat">This chat${cn ? ': ' + esc(cn.length > 16 ? cn.slice(0, 15) + '…' : cn) : ''}</button></div>
 ${nochat ? '<div class="note">Open a chat in WhatsApp first, then its own wallpaper can be set here.</div>' : `
-<div class="wprev" style="background:${m === 'default' ? '#222' : wBg(w)}"><span>${m === 'default' ? 'Original look' : 'Preview'}</span><i style="background:rgba(0,0,0,${(w.dim || 0) / 100})"></i></div>
-<h4>Pick a look</h4>
-<div class="wgrid"><button class="wsw def ${m === 'default' ? 'on' : ''}" data-act="wpreset" data-id="default"><span>Default</span></button>${cards}<button class="wsw pic ${m === 'image' ? 'on' : ''}" data-act="wpick"><span>🖼 My picture</span></button></div>
+<div class="wprev" style='background:${m === 'default' ? '#222' : wBg(w)}'><span>${m === 'default' ? 'Original look' : 'Preview'}</span><i style="background:rgba(0,0,0,${(w.dim || 0) / 100})"></i></div>
+<h4>Type</h4>${catSel}${itemSel}
 ${m !== 'default' ? `<h4>Fine tune</h4>
-${m === 'color' || m === 'gradient' ? `<label class="row"><span>${m === 'gradient' ? 'Color 1' : 'Color'}</span><input type="color" data-w="c1" value="${w.c1}"></label>` : ''}
+${m === 'color' || m === 'gradient' || m === 'pattern' ? `<label class="row"><span>${m === 'color' ? 'Color' : m === 'gradient' ? 'Color 1' : 'Base color'}</span><input type="color" data-w="c1" value="${w.c1}"></label>` : ''}
+${m === 'pattern' ? `<label class="row"><span>Pattern color</span><input type="color" data-w="c2" value="${w.c2}"></label>` : ''}
 ${m === 'gradient' ? `<label class="row"><span>Color 2</span><input type="color" data-w="c2" value="${w.c2}"></label><label class="row col"><span>Angle<em data-v="w.angle">${w.angle}deg</em></span><input type="range" data-w="angle" data-unit="deg" min="0" max="360" value="${w.angle}"></label>` : ''}
 ${m === 'image' ? `<div class="btns" style="margin-top:0"><button class="btn" data-act="wpick">${w.image ? 'Change picture' : 'Choose picture'}</button></div>` : ''}
 <label class="row col"><span>Darken<em data-v="w.dim">${w.dim || 0}%</em></span><input type="range" data-w="dim" data-unit="%" min="0" max="80" value="${w.dim || 0}"></label>` : ''}
@@ -740,6 +754,15 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
       if (o.mode === 'default') o.mode = 'color';
       const lab = $(`[data-v="w.${el.dataset.w}"]`, root); if (lab) lab.textContent = v + (el.dataset.unit || '');
       wDone(); return;
+    }
+    if (el.id === 'w-cat' || el.id === 'w-sel') {
+      const o = wObj(true); if (!o) return;
+      const pick = (cat, i) => { const x = WITEMS[cat][i]; if (!x) return; o.mode = cat; if (cat === 'color') o.c1 = x[1]; else if (cat === 'gradient') { o.c1 = x[1]; o.c2 = x[2]; o.angle = x[3]; } else { o.pat = x[1]; o.c1 = x[2]; o.c2 = x[3]; } };
+      if (el.id === 'w-sel') { if (+el.value < 0) return; pick(o.mode, +el.value); }
+      else if (el.value === 'default') { o.mode = 'default'; o.dim = 0; }
+      else if (el.value === 'image') { if (o.image) o.mode = 'image'; else { render(); $('#w-file', root).click(); return; } }
+      else pick(el.value, 0);
+      wDone(); render(); return;
     }
     const k = el.dataset.k; if (!k) return;
     if (el.type === 'checkbox') return; // handled on change
@@ -822,12 +845,6 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
     else if (a === 'pickgwp') $('#g-wp', root).click();
     else if (a === 'wtarget') { wTarget = id; render(); }
     else if (a === 'wpick') { if (wTarget === 'chat' && !currentChatName()) return; $('#w-file', root).click(); }
-    else if (a === 'wpreset') {
-      const o = wObj(true); if (!o) return;
-      if (id === 'default') { o.mode = 'default'; o.dim = 0; }
-      else { const [, md, c1, c2, ang] = WALLS[+id]; o.mode = md; o.c1 = c1; o.c2 = c2; o.angle = ang; }
-      wDone(); render();
-    }
     else if (a === 'wreset') {
       if (wTarget === 'all') S.theme.wallpaper = WDEF();
       else { const n = currentChatName(), c = S.contacts[n]; if (c) { delete c.wpx; delete c.wp; } }
