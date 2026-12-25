@@ -16,7 +16,7 @@ and give contacts **private nicknames** that only you see. No account, no server
 ## Why use it
 - **Hide chats from people nearby**: blur names, previews, photos, messages and the typing box. Hover to peek.
 - **Panic blur** (Alt+Shift+H): blur everything instantly when someone walks up.
-- **PIN lock** (Alt+Shift+L): cover WhatsApp Web when you step away.
+- **PIN lock** (Alt+L): cover WhatsApp Web when you step away.
 - **Custom chat wallpaper**: 12 presets, your own picture, color or gradient, for all chats or one chat.
 - **Private nicknames, pictures and tags** for contacts. Nobody else sees them.
 - **Themes and icon packs**: dark/light looks, custom colors, Line, Bold, Duotone, Emoji icons.
@@ -45,7 +45,7 @@ Works in Chrome, Microsoft Edge, Brave and other Chromium browsers.
 **Privacy** - blur contact names, message previews, profile pictures, messages, photos/videos, typing box.
 Blur strength, unblur on hover, blur when the window loses focus, panic blur (Alt+Shift+H).
 Per-chat override: always blur or never blur chosen chats. Hide the typing/online line, unread badges and read ticks.
-**PIN lock** - lock screen after N idle minutes, on opening WhatsApp, or on demand (Alt+Shift+L). It is a privacy cover, not strong security.
+**PIN lock** - lock screen after N idle minutes, on opening WhatsApp, or on demand (Alt+L). It is a privacy cover, not strong security.
 
 **Theme** - 8 presets plus your own colors (accent, background, header/side bar/composer, bubbles, text). Bubble roundness, font,
 message text size. Chat wallpaper has its own **Wallpaper** tab: 12 ready-made looks, your own color, gradient or picture, a darken slider, for all chats or just the open chat.

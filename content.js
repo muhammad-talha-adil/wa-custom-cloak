@@ -649,7 +649,7 @@ ${rng('lock.minutes', 'Idle time', 0, 60, ' min', 'off')}
 ${sw('lock.onLoad', 'Lock when WhatsApp opens')}
 <span class="lbl">${S.lock.hash ? 'PIN is set. Enter a new one to change it (4+ characters)' : 'Choose a PIN (4+ characters)'}</span>
 <input type="password" id="pin-new" placeholder="New PIN" autocomplete="new-password">
-<div class="btns"><button class="btn pri" data-act="setpin">Set PIN</button><button class="btn" data-act="lockNow">Lock now (Alt+Shift+L)</button><button class="btn danger" data-act="rmpin">Remove PIN</button></div>
+<div class="btns"><button class="btn pri" data-act="setpin">Set PIN</button><button class="btn" data-act="lockNow">Lock now (Alt+L)</button><button class="btn danger" data-act="rmpin">Remove PIN</button></div>
 <div class="msg">${esc(msg)}</div>
 <div class="btns"><button class="btn pri" data-act="panic">Panic blur (Alt+Shift+H)</button></div>`;
     }
@@ -901,6 +901,7 @@ ${DC.map(([k, n]) => sw('declutter.' + k, 'Hide ' + n)).join('')}
   window.addEventListener('keydown', e => {
     if (!S.enabled) return;
     if (locked) { if (!e.composedPath().includes(host)) { e.preventDefault(); e.stopImmediatePropagation(); } return; }
+    if (e.altKey && !e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyL') { e.preventDefault(); lockNow(); return; }
     if (!e.altKey || !e.shiftKey) return;
     if (e.code === 'KeyS') { e.preventDefault(); openPanel(); }
     else if (e.code === 'KeyH') { e.preventDefault(); togglePanic(); }
